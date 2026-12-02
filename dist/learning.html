@@ -5,7 +5,7 @@
 </style></head><body><header class="site-header"><a class="site-brand" href="./"><span aria-hidden="true">✳</span> Sprunki 小伙伴</a><nav class="site-nav" aria-label="网站导航"><a href="learning.html" aria-current="page">每日资料</a><a href="./">每日画廊</a><a href="player.html">选伙伴</a><a href="game.html">音乐工坊</a><a href="pvz.html">植物图鉴</a><a href="curriculum.html">成长课程</a></nav></header><main><div class="eyebrow">每天一个小发现</div><h1>每日资料</h1><div id="groups" class="grid"></div><noscript>请启用 JavaScript 查看每日资料。</noscript></main><footer>资料会在生成并同步后显示。打印操作不会自动记录为已完成。</footer><dialog id="document-view" aria-labelledby="document-title">
 <div class="viewer-head"><strong id="document-title"></strong><div><button type="button" id="print-document">打印 / 存为 PDF</button> <button type="button" id="close-document">关闭</button></div></div>
 <img id="document-image" alt=""><div class="viewer-pager"><button type="button" id="previous-page">上一页</button><span id="page-count"></span><button type="button" id="next-page">下一页</button></div>
-<p id="document-status" role="status"></p></dialog><div id="print-area" aria-hidden="true"></div><script src="learning-data.js?v=87c022374e90f683"></script><script>
+<p id="document-status" role="status"></p></dialog><div id="print-area" aria-hidden="true"></div><script src="learning-data.js?v=be9a54a2c24357cc"></script><script>
 const days=window.LEARNING_DATA||[],groups=document.querySelector('#groups');
 
 const imageObserver='IntersectionObserver' in window?new IntersectionObserver(entries=>{for(const entry of entries){if(!entry.isIntersecting)continue;const img=entry.target;img.src=img.dataset.src;delete img.dataset.src;imageObserver.unobserve(img)}},{rootMargin:'400px'}):null;
