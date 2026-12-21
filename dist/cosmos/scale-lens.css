@@ -1,0 +1,42 @@
+/* Main game: one optical field; the old comparison deck is an optional mode. */
+#flight[data-style=lens]:not(.inspecting){display:block;height:100dvh;min-height:340px;padding:0;overflow:hidden;background:#070c21}
+#flight[data-style=lens]:not(.inspecting) #comparisonBoard,#flight:not([data-style=lens]) #lensHud,.inspecting #lensHud,.inspecting #viewStyle{display:none!important}
+#flight[data-style=lens]:not(.inspecting) #labels{display:block!important}
+#flight[data-style=lens]:not(.inspecting) .vignette{background:linear-gradient(180deg,#05091deb 0%,#07112820 27%,transparent 65%,#060a1c 100%)}
+#flight[data-style=lens]:not(.inspecting)>header,#flight[data-style=lens]:not(.inspecting)>nav,#flight[data-style=lens]:not(.inspecting)>.left,#flight[data-style=lens]:not(.inspecting)>.cockpit{position:absolute;max-width:none}
+#flight[data-style=lens]:not(.inspecting)>header{left:clamp(10px,3vw,36px);right:clamp(10px,3vw,36px);top:max(8px,env(safe-area-inset-top));width:auto}
+#flight[data-style=lens]:not(.inspecting)>nav{left:clamp(10px,3vw,36px);top:67px;width:auto}
+#flight[data-style=lens]:not(.inspecting)>nav button{min-height:32px}
+#flight[data-style=lens]:not(.inspecting)>.cockpit{left:50%;transform:translateX(-50%);bottom:max(4px,env(safe-area-inset-bottom));width:min(calc(100% - 20px),940px)}
+#flight[data-style=lens]:not(.inspecting)>.left{left:50%;transform:translateX(-50%);bottom:var(--lens-panel-bottom,115px);width:min(calc(100% - 20px),630px);background:#10203ae6;border-color:#415c8d;backdrop-filter:blur(10px)}
+#flight[data-style=lens]:not(.inspecting)>.left .observe{vertical-align:middle}
+#flight[data-style=lens]:not(.inspecting) #questFlag{position:absolute;inset:105px auto auto 12px;width:auto;max-width:calc(100% - 24px)}
+#lensHud{position:absolute;inset:0;z-index:1;pointer-events:none}
+.lens-reticle{position:absolute;left:50%;top:var(--lens-y,45%);width:var(--lens-dx,60vw);height:var(--lens-dy,45vh);transform:translate(-50%,-50%);border:1px solid #7bd8ff3b;border-radius:50%;box-shadow:0 0 32px #437ef728,inset 0 0 30px #4c7ad61b}
+.lens-reticle i{display:block;position:absolute;inset:9%;border:1px dashed #84c4ed22;border-radius:50%}
+.lens-reticle::before,.lens-reticle::after{content:"";position:absolute;left:50%;top:50%;width:21px;border-top:1px solid #d0f6ff5a;transform:translate(-50%,-50%)}
+.lens-reticle::after{transform:translate(-50%,-50%) rotate(90deg)}
+#lensRuler{position:absolute;left:50%;top:var(--lens-ruler-y,68%);transform:translateX(-50%);text-align:center;color:#cceeff;font-size:.71rem;letter-spacing:.04em}
+#lensRuler i{display:block;height:6px;width:var(--lens-mark,70px);margin:0 auto 3px;border:1px solid #a9e2ff;border-top:0;background:linear-gradient(90deg,transparent 49%,#a9e2ff 50%,transparent 51%)}
+#flight[data-style=lens] :is(#lensRuler[hidden],.label[hidden]){display:none!important}
+#flight[data-style=lens] .label{min-height:29px;padding:3px 6px;line-height:1.14;background:#08152de8;box-shadow:none;border-radius:8px;max-width:33vw;white-space:normal}
+#flight[data-style=lens] .label small{color:#b9def9;margin-top:2px}
+#flight[data-style=lens] .rail input{height:36px}
+#flight[data-style=lens] .trackCaption span:nth-child(2){color:#abe9ff;text-align:center;font-weight:650}
+@media(max-width:650px){
+ #flight[data-style=lens]:not(.inspecting)>header{gap:3px;align-items:start}
+ #flight[data-style=lens]:not(.inspecting)>header h1{font-size:clamp(.98rem,4vw,1.2rem)}
+ #flight[data-style=lens]:not(.inspecting)>header .tools{gap:3px}
+ #flight[data-style=lens]:not(.inspecting)>header .tools button,#flight[data-style=lens]:not(.inspecting)>header .tools a{font-size:.65rem;min-height:29px;padding:3px 5px}
+ #flight[data-style=lens]:not(.inspecting)>nav{top:var(--lens-nav-top,64px);gap:4px}
+ #flight[data-style=lens]:not(.inspecting)>nav button{min-height:28px;font-size:.65rem;padding:2px 6px}
+ #flight[data-style=lens]:not(.inspecting)>.left p{display:none}
+ #flight[data-style=lens] .label small{display:block;font-size:.58rem;overflow:hidden;text-overflow:ellipsis}
+ #flight[data-style=lens] .label{font-size:.69rem;max-width:32vw}
+ #flight[data-style=lens] .trackCaption{font-size:.67rem}
+}
+@media(max-height:500px){
+ #flight[data-style=lens]:not(.inspecting)>.left p{display:none}
+ #flight[data-style=lens]:not(.inspecting)>nav button{min-height:27px}
+ #flight[data-style=lens]:not(.inspecting)>.cockpit .foot button{min-height:24px}
+}

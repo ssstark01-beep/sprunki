@@ -5,6 +5,7 @@ import {installLab} from './labs.js';
 import {modelDetail,upgradeCelestial} from './detailed-models.js';
 import {createInspector} from './model-inspector.js';
 import {ProjectedRenderer} from './projected-orbit-renderer.js';
+import {logAt,indexAt,lensFrame,place} from './scale-lens.js?v=lens1';
 import {installCompareDeck} from './comparison-deck.js?v=room1';
 const $=x=>document.getElementById(x), world=$('world'), ui=$('flight'), clamp=(n,a,b)=>Math.min(b,Math.max(a,n)), mix=(a,b,t)=>a+(b-a)*t, smooth=(a,b,t)=>{const v=clamp((t-a)/(b-a),0,1);return v*v*(3-2*v)};
 const tau=Math.PI*2, L=cards.length-1, reduce=matchMedia('(prefers-reduced-motion: reduce)'), pointer=new Map();
@@ -16,6 +17,7 @@ const start=requested>=0?requested:indexOfArt('earth'), bridgeStart=indexOfArt('
 let renderer, gpu=true;
 try{renderer=new T.WebGLRenderer({antialias:true,alpha:false,powerPreference:'high-performance'});}
 catch{renderer=new ProjectedRenderer();gpu=false;}
+let lensMode=true;
 const compare=installCompareDeck({cards,onSelect:i=>{manual();destination(i)}});
 renderer.domElement.setAttribute('aria-hidden','true');world.append(renderer.domElement);
 renderer.setPixelRatio(Math.min(devicePixelRatio||1,1.65));renderer.outputColorSpace=T.SRGBColorSpace;
@@ -23,6 +25,16 @@ world.dataset.engine='three-r'+T.REVISION;world.dataset.renderer=gpu?'webgl':'pr
 renderer.domElement.addEventListener('webglcontextlost',ev=>{ev.preventDefault();$('fail').hidden=false;});
 renderer.domElement.addEventListener('webglcontextrestored',()=>{$('fail').hidden=true;});
 const scene=new T.Scene(), view=new T.PerspectiveCamera(46,1,.05,155), temp=new T.Vector3(), ray=new T.Vector3();
+const optical=new T.OrthographicCamera(-4,4,4,-4,.05,180);
+optical.position.z=36;optical.updateMatrixWorld(true);
+const lensHUD=$('lensHud'), lensUnits=$('lensUnits'), lensRuler=$('lensRuler');
+let opticalFrame, oldRuler='';
+const deckButton=$('viewStyle');
+deckButton.onclick=()=>{
+ manual();lensMode=!lensMode;ui.dataset.style=lensMode?'lens':'deck';
+ deckButton.textContent=lensMode?'四格对比':'连续缩放';
+ deckButton.setAttribute('aria-pressed',String(!lensMode));lastExponent=NaN;scaleUI();layout();
+};
 view.position.set(0,0,9);scene.background=new T.Color('#070c22');
 scene.add(new T.AmbientLight('#d4defc',1.06));const sunKey=new T.DirectionalLight('#fff1dd',2.2);sunKey.position.set(-4,4,6);scene.add(sunKey);const rim=new T.DirectionalLight('#7398ff',1.05);rim.position.set(3,1,-3);scene.add(rim);
 let seed=753;const random=()=>{seed=(1664525*seed+1013904223)>>>0;return seed/4294967296};
@@ -34,6 +46,14 @@ const sky=new T.Group();scene.add(sky);
 for(let i=0;i<13;i++){const x=(random()-.5)*80,y=(random()-.5)*45;let s=haze(sky,['#464fdb','#8c418d','#435dad','#3f859f'][i%4],x,y,-65,20+26*random(),.38);s.scale.y*=.61;}
 const sv=new Float32Array(1900*3), sc=new Float32Array(sv.length), sa=new T.Color();
 for(let i=0;i<1900;i++){sv[i*3]=(random()-.5)*84;sv[i*3+1]=(random()-.5)*68;sv[i*3+2]=-4-random()*95;sa.set(['#c5dcff','#79bbff','#ecd2ff','#ffd4a8','#9ac8dc'][i%5]).multiplyScalar(.30+random()*.70);sa.toArray(sc,i*3)}
+// A light secondary star field for the orthographic view, where the
+// perspective star-shell has fewer visible stars. Positions never change on a drag.
+const lensStarsXYZ=Array.from({length:318*3},(_,i)=>{
+ const n=Math.sin((i+17)*12.9898)*43758.5453;
+ return (n-Math.floor(n)-.5)*(i%3===0?24:i%3===1?9:11)-(i%3===2?23:0);
+});
+const lensStars=new T.Points(new T.BufferGeometry().setAttribute('position',new T.Float32BufferAttribute(lensStarsXYZ,3)),new T.PointsMaterial({color:'#a9c7fa',size:gpu?1.5:.012,sizeAttenuation:false,transparent:true,opacity:.57,depthWrite:false}));
+scene.add(lensStars);
 const starGeo=new T.BufferGeometry().setAttribute('position',new T.BufferAttribute(sv,3)).setAttribute('color',new T.BufferAttribute(sc,3));
 const stars=new T.Points(starGeo,new T.PointsMaterial({map:spark,vertexColors:true,transparent:true,blending:T.AdditiveBlending,size:.22,depthWrite:false}));sky.add(stars);
 const fast=new Float32Array(135*6), warpGeo=new T.BufferGeometry().setAttribute('position',new T.BufferAttribute(fast,3)), warp=new T.LineSegments(warpGeo,new T.LineBasicMaterial({color:'#9ad5ff',transparent:true,opacity:0,depthWrite:false,blending:T.AdditiveBlending}));warp.frustumCulled=false;scene.add(warp);
@@ -125,7 +145,7 @@ const actors=cards.map((c,i)=>{
 });
 let wanted=start,travel=start,previous=start,tourOn=false,at=-1,W=1,H=1,tLast=0,phase=0,speed=0,wheelClock=0;
 let lastExponent=NaN;
-const route=$('route');route.max=L;route.value=start;
+const route=$('route');route.min=cards[0].pos;route.max=cards[L].pos;route.value=cards[start].pos;
 const originalLecture=["这是电子。电子小到现在还没测出直径。你看到的光点，只是帮我们认出它的记号。","这是质子。它和中子常常挤在原子核里。最简单的氢原子，它的原子核只有一个质子。","这是氢原子。中间是质子，外面那团淡蓝色的云，表示电子比较可能出现的地方。","这是水分子。一个氧原子，拉着两个氢原子。无数个这样的搭档，组成了你喝的一滴水。","这是细菌。有些细菌有用，有些会让人生病。普通眼睛看不见它，得请显微镜帮忙。","这是一根头发。我们比的是它有多粗，不是它有多长。它比刚才那种细菌粗几十倍。","这是蚂蚁。它有六条腿。把镜头往回拉，想象一根头发丝摆在小蚂蚁的旁边。","这是乒乓球。它的直径是四厘米。直径就是穿过圆心，从这一边量到另一边的长度。","这是一个一米二高的小朋友。把他的身高当尺子，看看旁边的小楼，大约有几个这样的身高。","这是一栋三层小楼。这里给它的高度是十米。和一个一米二高的小朋友比，大约有八个他那么高。","这是一百米的跑道直道。如果把十栋十米高的小楼放倒，首尾相连，加起来就是这么长。","这是月球。它是地球的天然卫星。如果把地球的直径分成四份，月球的直径大约占一份。","这是地球，也是我们的家。它看起来蓝蓝的，是因为地表大部分被海洋覆盖了。","这是木星，太阳系里最大的行星。它的直径大约是地球的十一倍。你找到那块大红斑了吗？","这是太阳。它是一颗会自己发光的恒星。它的直径大约是地球的一百零九倍。","这是海王星绕太阳走的路线。这里量的是轨道横跨多远，不是在量海王星本身多大。","这是银河系，我们的太阳就在里面。光跑得很快，但跨过银河系也需要大约十万年。","这是仙女座星系。它是银河系的邻居。这两个星系，都有数不清的恒星。","这是本星系群。银河系和仙女座星系都是这个大家庭的成员。这里不只有两座星系哦。","这里是可观测宇宙。它是我们能观测到的范围，不是宇宙的墙。外面还有什么，我们并不全知道。"];
 const voice=$('speech'), voiceBtn=$('voice'), replay=$('replay'), inspectBtn=$('inspect'), photoBtn=$('photo'), imgDlg=$('photoDialog');
 const lecture=cards.map(c=>c.voiceText||originalLecture[+c.voiceFile]);
@@ -246,11 +266,11 @@ function speechTick(ms){
 }
 document.addEventListener('visibilitychange',()=>{if(document.hidden)stopVoice();else requestAt=performance.now()});
 updateSpeechUI();
-function scaleUI(){ui.dataset.scale=showTrue?'true':'readable';$('scale').textContent=showTrue?'易读比例':'真实比例';$('scale').setAttribute('aria-label',showTrue?'切换到易读比例':'切换到真实比例');$('sizeNote').textContent=showTrue?'真实比例 · 太小的物体用图标标出':'易读比例 · 图形已压缩，真实倍数看数字';}
+function scaleUI(){ui.dataset.scale=showTrue?'true':'readable';$('scale').textContent=showTrue?'易读比例':'真实比例';$('scale').setAttribute('aria-label',showTrue?'切换到易读比例':'切换到真实比例');$('sizeNote').textContent=showTrue?'真实比例 · 用同一把尺':'易读比例 · 图形已压缩，真实倍数看数字';}
 $('scale').onclick=()=>{showTrue=!showTrue;scaleUI();};scaleUI();
 inspectBtn.onclick=()=>setInspect(!inspectMode);
 function setInspect(on){manual();inspectMode=on;ui.classList.toggle('inspecting',on);modelInspector.visible(on);compare.invalidate();
- inspectBtn.textContent=on?'返回同屏':'3D 观察';inspectBtn.setAttribute('aria-pressed',String(on));$('inspectGuide').hidden=!on;photoBtn.hidden=!photos[at];if(on){pitch=0;tilt=0;yaw=0;turn=0;peek=peekTo=1;}else gesture=null;
+ inspectBtn.textContent=on?'返回同屏':'3D 观察';inspectBtn.setAttribute('aria-pressed',String(on));$('inspectGuide').hidden=!on;photoBtn.hidden=!photos[at];if(on){pitch=0;tilt=0;yaw=0;turn=0;peek=peekTo=1;}else gesture=null; layout();
 }
 $('peekOut').onclick=()=>peekTo=clamp(peekTo/1.24,.6,2.5);
 $('peekIn').onclick=()=>peekTo=clamp(peekTo*1.24,.6,2.5);
@@ -281,8 +301,28 @@ for(const ev of ['pointercancel','lostpointercapture'])pc.addEventListener(ev,()
 imgDlg.addEventListener('close',()=>{requestAt=performance.now();if(talking)spoken=at;});
 function gestureInspect(){let a=[...pointer.values()];if(a.length===1)gesture={kind:3,x:a[0].x,y:a[0].y,yaw,pitch};else if(a.length>=2)gesture={kind:4,d:Math.max(5,Math.hypot(a[0].x-a[1].x,a[0].y-a[1].y)),peek:peekTo};else gesture=null;}
 
-function layout(){compare.invalidate();W=world.clientWidth;H=world.clientHeight;view.aspect=Math.max(.1,W/H);view.updateProjectionMatrix();renderer.setSize(W,H,false)}
-new ResizeObserver(layout).observe(world);layout();
+function layout(){
+ compare.invalidate();const w=world.clientWidth,h=world.clientHeight;if(!w||!h)return;
+ if(w!==W||h!==H){W=w;H=h;view.aspect=W/H;view.updateProjectionMatrix();renderer.setSize(W,H,false);}
+ const half=3.82;optical.left=-half*W/H;optical.right=half*W/H;optical.top=half;optical.bottom=-half;optical.updateProjectionMatrix();
+ if(!lensMode||inspectMode)return;
+ const worldTop=world.getBoundingClientRect().top;
+ const head=ui.querySelector('header'),tabs=ui.querySelector('nav'),dock=ui.querySelector('.cockpit'),note=ui.querySelector('.left');
+ ui.style.setProperty('--lens-nav-top',Math.max(38,head.getBoundingClientRect().bottom-worldTop+4)+'px');
+ ui.style.setProperty('--lens-panel-bottom',Math.ceil(H-(dock.getBoundingClientRect().top-worldTop)+5)+'px');
+ const top=Math.min(H*.45,tabs.getBoundingClientRect().bottom-worldTop+1);
+ const bottom=Math.max(top+75,note.getBoundingClientRect().top-worldTop-9);
+ opticalFrame=lensFrame(W,H,top,bottom);
+ const {ry,rx,cy,base}=opticalFrame;
+ lensHUD.style.setProperty('--lens-dx',2*rx+'px');
+ lensHUD.style.setProperty('--lens-dy',2*ry+'px');
+ lensHUD.style.setProperty('--lens-y',cy+'px');
+ lensHUD.style.setProperty('--lens-ruler-y',cy+ry+1+'px');
+ lensHUD.style.setProperty('--lens-mark',base+'px');
+}
+const layoutWatch=new ResizeObserver(layout);
+for(const el of [world,ui.querySelector('header'),ui.querySelector('.cockpit'),ui.querySelector('.left')])layoutWatch.observe(el);
+layout();
 const largeAt=i=>cards[clamp(i+1,2,L)].pos;
 const maps=(n,f)=>{const i=Math.floor(n);return mix(f(i),f(Math.min(L,i+1)),n-i)};
 const format=new Intl.NumberFormat('zh-CN',{maximumSignificantDigits:3});
@@ -292,7 +332,7 @@ function facts(i){if(i===at)return;at=i;const c=cards[i];$('chapter').textConten
  $('ratio').textContent= last.name+'的尺度约是'+first.name+'的 '+(q>=1e8?format.format(q/1e8)+' 亿':q>=1e4?format.format(q/1e4)+' 万':format.format(q))+' 倍';
  for(const a of actors)a.b.setAttribute('aria-current',String(a.i===i));
 }
-function destination(i){const target=clamp(i,0,L);if(Math.abs(target-wanted)>.00009 && talking){requestAt=performance.now();if(audioStatus==='playing'||audioStatus==='loading')stopVoice();if(Math.round(target)!==spoken)spoken=-1;}wanted=target;route.value=wanted}
+function destination(i){const target=clamp(i,0,L);if(Math.abs(target-wanted)>.00009 && talking){requestAt=performance.now();if(audioStatus==='playing'||audioStatus==='loading')stopVoice();if(Math.round(target)!==spoken)spoken=-1;}wanted=target;route.value=logAt(cards,wanted)}
 function manual(){if(tourOn){tourOn=false;$('tour').textContent='自动航行';$('tour').setAttribute('aria-pressed','false');}}
 $('tour').onclick=()=>{if(tourOn){manual();return}if(inspectMode)setInspect(false);if(wanted>=L-.01){stopVoice();wanted=0;travel=0;previous=0;requestAt=performance.now();}tourOn=true;if(talking){destination(Math.round(wanted));endedAt=didPlay&&audioStatus==='ready'?performance.now():endedAt;}$('tour').textContent='暂停航行';$('tour').setAttribute('aria-pressed','true')};
 $('full').onclick=async()=>{if(document.fullscreenElement){await document.exitFullscreen();return}if(ui.classList.contains('immersive')){ui.classList.remove('immersive');syncFull();return}try{await ui.requestFullscreen()}catch{ui.classList.add('immersive');syncFull()}};
@@ -300,7 +340,7 @@ function syncFull(){const f=!!document.fullscreenElement||ui.classList.contains(
 document.addEventListener('fullscreenchange',syncFull);
 document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>{manual();destination(+b.dataset.go)});
 $('smaller').onclick=()=>{manual();destination(Math.round(wanted)-1)};$('bigger').onclick=()=>{manual();destination(Math.round(wanted)+1)};
-route.oninput=()=>{manual();destination(+route.value)};
+route.oninput=()=>{manual();destination(indexAt(cards,+route.value))};
 route.addEventListener('pointerdown',()=>{sliding=true;stopVoice()});
 const endSlider=()=>{if(sliding){sliding=false;requestAt=performance.now()}};
 window.addEventListener('pointerup',endSlider);
@@ -309,18 +349,19 @@ window.addEventListener('blur',endSlider);
 route.addEventListener('change',endSlider);
 const keys={ArrowLeft:-1,ArrowDown:-1,ArrowRight:1,ArrowUp:1,Home:0,End:L};
 window.addEventListener('keydown',e=>{if(!(e.key in keys)||document.querySelector('dialog[open]')||e.altKey||e.metaKey||e.ctrlKey)return;e.preventDefault();manual();if(inspectMode){if(e.key==='Home'){yaw=pitch=0;peekTo=1;}else if(e.key==='ArrowUp'||e.key==='ArrowDown')pitch=clamp(pitch+keys[e.key]*.16,-1.43,1.43);else if(e.key==='ArrowLeft'||e.key==='ArrowRight')yaw+=keys[e.key]*.22;return;}destination(e.key==='Home'||e.key==='End'?keys[e.key]:Math.round(wanted)+keys[e.key])});
-world.addEventListener('wheel',e=>{e.preventDefault();manual();if(inspectMode){peekTo=clamp(peekTo*Math.exp(-e.deltaY*.002),.6,2.5);return}destination(wanted+clamp(e.deltaY*(e.deltaMode===1?.045:.0055),-.54,.54));wheelClock=performance.now()},{passive:false});
+world.addEventListener('wheel',e=>{e.preventDefault();manual();if(inspectMode){peekTo=clamp(peekTo*Math.exp(-e.deltaY*.002),.6,2.5);return}destination(shiftLog(wanted,clamp(e.deltaY*(e.deltaMode===1?.045:.0055),-.54,.54)));wheelClock=performance.now()},{passive:false});
 let gesture=null;
+const shiftLog=(n,delta)=>indexAt(cards,logAt(cards,n)+delta);
 function startGesture(){if(inspectMode){gestureInspect();return}let a=[...pointer.values()];if(a.length===1){gesture={kind:1,x:a[0].x,wanted};return}if(a.length>=2)gesture={kind:2,d:Math.max(5,Math.hypot(a[0].x-a[1].x,a[0].y-a[1].y)),wanted};else gesture=null}
 world.addEventListener('pointerdown',e=>{if(e.pointerType==='mouse'&&e.button!==0)return;manual();world.setPointerCapture(e.pointerId);pointer.set(e.pointerId,{x:e.clientX,y:e.clientY});tap=pointer.size===1?{x:e.clientX,y:e.clientY,id:e.pointerId,moved:false}:null;startGesture()});
-world.addEventListener('pointermove',e=>{if(!pointer.has(e.pointerId)||!gesture)return;if(tap&&Math.hypot(e.clientX-tap.x,e.clientY-tap.y)>8)tap.moved=true;pointer.set(e.pointerId,{x:e.clientX,y:e.clientY});let a=[...pointer.values()];if(gesture.kind===3){yaw=gesture.yaw+(a[0].x-gesture.x)*.014;pitch=clamp(gesture.pitch+(a[0].y-gesture.y)*.012,-1.43,1.43);return}if(gesture.kind===4&&a.length>=2){peekTo=clamp(gesture.peek*Math.hypot(a[0].x-a[1].x,a[0].y-a[1].y)/gesture.d,.6,2.5);return}if(gesture.kind===1)destination(gesture.wanted+(gesture.x-a[0].x)*4.1/Math.max(W,340));else if(a.length>=2){let d=Math.max(5,Math.hypot(a[0].x-a[1].x,a[0].y-a[1].y));destination(gesture.wanted+Math.log2(gesture.d/d)*3.3)}});
+world.addEventListener('pointermove',e=>{if(!pointer.has(e.pointerId)||!gesture)return;if(tap&&Math.hypot(e.clientX-tap.x,e.clientY-tap.y)>8)tap.moved=true;pointer.set(e.pointerId,{x:e.clientX,y:e.clientY});let a=[...pointer.values()];if(gesture.kind===3){yaw=gesture.yaw+(a[0].x-gesture.x)*.014;pitch=clamp(gesture.pitch+(a[0].y-gesture.y)*.012,-1.43,1.43);return}if(gesture.kind===4&&a.length>=2){peekTo=clamp(gesture.peek*Math.hypot(a[0].x-a[1].x,a[0].y-a[1].y)/gesture.d,.6,2.5);return}if(gesture.kind===1)destination(shiftLog(gesture.wanted,(a[0].x-gesture.x)*3.2/Math.max(W,340)));else if(a.length>=2){let d=Math.max(5,Math.hypot(a[0].x-a[1].x,a[0].y-a[1].y));destination(shiftLog(gesture.wanted,Math.log2(gesture.d/d)*1.6))}});
 for(const key of ['pointerup','pointercancel','lostpointercapture'])world.addEventListener(key,e=>{
  if(key==='pointerup'&&tap?.id===e.pointerId&&!tap.moved&&!inspectMode){
    const r=world.getBoundingClientRect(),x=e.clientX-r.left,y=e.clientY-r.top;
    const candidates=actors.filter(a=>a.hit&&Math.hypot(x-a.hit[0],y-a.hit[1])<Math.max(26,a.hit[2]*.47)).sort((a,b)=>Math.hypot(x-a.hit[0],y-a.hit[1])-Math.hypot(x-b.hit[0],y-b.hit[1]));
    if(candidates.length){if(candidates[0].i===at)setInspect(true);else destination(candidates[0].i);}
  }
- if(tap?.id===e.pointerId)tap=null;pointer.delete(e.pointerId);startGesture();
+ if(tap?.id===e.pointerId)tap=null;pointer.delete(e.pointerId);if(!pointer.size)requestAt=performance.now();startGesture();
 });
 const about=$('explain'), quiz=$('quiz');
 $('about').onclick=()=>{manual();stopVoice();about.showModal()};document.querySelectorAll('.close').forEach(b=>b.onclick=()=>b.closest('dialog').close());
@@ -384,11 +425,77 @@ document.addEventListener('visibilitychange',()=>{if(document.hidden&&audioRig)a
 installLab(()=>{manual();stopVoice()});
 const skyTint=new T.Color(), tones=['#385ab5','#514097','#3891a4','#8746b2','#5a4fd2'].map(x=>new T.Color(x));
 function palMix(k){const u=clamp(k/L*4,0,4),i=Math.floor(u);return skyTint.copy(tones[i]).lerp(tones[Math.min(i+1,4)],u-i);}
+const boundPoint=new T.Vector3(), viewBounds=new T.Box3(), workBox=new T.Box3();
+const spherical=new Set(['earth','moon','jupiter','neptune','sun','mars','pluto','arcturus','ball']);
+function opticalPose(a){
+ const type=a.c.art;
+ if(spherical.has(type))a.g.rotation.set(.10,a.i*.37,.09);
+ else if(['galaxy','andromeda','lmc'].includes(type))a.g.rotation.set(1.08,a.i*.49,-.18);
+ else if(flatWaypoints.has(type))a.g.rotation.set(.56,.12,.19);
+ else a.g.rotation.set(.14,-.24,.09);
+}
+function calibre(a){
+ a.g.position.set(0,0,0);a.g.scale.setScalar(1);a.g.updateMatrixWorld(true);viewBounds.makeEmpty();
+ a.g.traverse(o=>{if(!(o.isMesh||o.isLine||o.isPoints)||!o.geometry)return;
+   if(!o.geometry.boundingBox)o.geometry.computeBoundingBox();
+   const box=o.geometry.boundingBox;if(!box||box.isEmpty())return;
+   viewBounds.union(workBox.copy(box).applyMatrix4(o.matrixWorld));
+ });
+ if(viewBounds.isEmpty())return {width:1,height:1,span:1,x:0,y:0};
+ viewBounds.getCenter(boundPoint);
+ const x=boundPoint.x,y=boundPoint.y;viewBounds.getSize(boundPoint);
+ return {width:boundPoint.x,height:boundPoint.y,span:Math.max(.025,boundPoint.x,boundPoint.y),x,y};
+}
+function opticalDraw(log,i){
+ const f=opticalFrame;if(!f)return;
+ const u=7.64/H, markers=[];
+ for(const a of actors){
+  a.hit=null;
+  const p=place(a.c,a.i,log,trueMix,f);
+  a.g.visible=false;
+  if(!p.visible)continue;
+  opticalPose(a);
+  const cal=a.optical??=calibre(a), factor=p.size/cal.span;
+  const rX=cal.width*.5*factor,rY=cal.height*.5*factor;
+  a.g.visible=p.x-rX<W && p.x+rX>0 && p.y-rY<H && p.y+rY>0;
+  if(a.g.visible){
+   a.g.scale.setScalar(factor*u);
+   // Bigger foreground shapes go behind the centred objects, not over them.
+   a.g.position.set((p.x-W/2-cal.x*factor)*u,(H/2-p.y-cal.y*factor)*u,-Math.min(10,Math.max(0,p.delta)*7));
+   if(p.x>=0&&p.x<=W&&p.y>=0&&p.y<=H)a.hit=[p.x,p.y,p.size];
+  }
+  if(a.g.visible&&(p.size>=11||p.marker)&&p.delta<.96){
+   const x=clamp(p.x,61,W-61);
+   const y=clamp(p.y+Math.min(rY+16,f.ry*.54+15),f.cy-f.ry+12,f.cy+f.ry-12);
+   markers.push({a,p,x,y,score:Math.abs(p.delta)});
+  }
+ }
+ const picked=[];
+ for(const m of markers.sort((a,b)=>a.score-b.score)){
+   if(picked.length>=4||picked.some(o=>Math.abs(m.x-o.x)<(W<620?82:122)&&Math.abs(m.y-o.y)<32))continue;
+   picked.push(m);
+   const {a,p,x,y}=m;
+   a.b.hidden=false;a.b.dataset.id=a.c.art;
+   // Expose the rendered ruler span independently of orientation/decorative glow.
+   a.b.dataset.span=p.size.toFixed(5);a.b.style.left=x.toFixed(1)+'px';a.b.style.top=y.toFixed(1)+'px';
+   const current=String(a.i===i);if(a.b.getAttribute('aria-current')!==current)a.b.setAttribute('aria-current',current);
+   a.ico.style.display=p.marker?'inline':'none';
+ }
+ const selected=new Set(picked.map(x=>x.a));
+ for(const a of actors)if(!selected.has(a)&&!a.b.hidden)a.b.hidden=true;
+ lensRuler.hidden=log<cards[1].pos-1||trueMix<.999;
+ if(!lensRuler.hidden){
+  const meters=10**log,n=meters>=1e13?format.format(meters/9.4607e15)+' 光年':meters>=1000?format.format(meters/1000)+' 千米':meters>=1?format.format(meters)+' 米':meters>=.01?format.format(meters*100)+' 厘米':meters>=.001?format.format(meters*1000)+' 毫米':meters>=1e-6?format.format(meters*1e6)+' 微米':meters>=1e-9?format.format(meters*1e9)+' 纳米':meters>=1e-12?format.format(meters*1e12)+' 皮米':format.format(meters*1e15)+' 飞米';
+  if(n!==oldRuler){oldRuler=n;lensUnits.textContent=n;}
+ }
+}
 function run(ms){
  const dt=clamp((ms-(tLast||ms))/1000,0,.045);tLast=ms;
  if(document.hidden||$('fail').hidden===false)return;
  if(tourOn&&(!talking||audioBlocked)){destination(wanted+dt*.59);if(wanted>=L)manual();}
- travel=reduce.matches?wanted:mix(travel,wanted,1-Math.exp(-dt*8.6));if(Math.abs(travel-wanted)<.0007)travel=wanted;
+ if(reduce.matches || (lensMode&&!inspectMode&&(sliding||pointer.size)))travel=wanted;
+ else if(lensMode&&!inspectMode)travel=indexAt(cards,mix(logAt(cards,travel),logAt(cards,wanted),1-Math.exp(-dt*10)));
+ else travel=mix(travel,wanted,1-Math.exp(-dt*8.6));if(Math.abs(travel-wanted)<.0007)travel=wanted;
  const i=Math.round(travel);facts(i);speechTick(ms);if(field&&Math.abs(wanted-travel)<.08&&wasQuestMoving){wasQuestMoving=false;syncQuest()}else if(field&&Math.abs(wanted-travel)>.08){wasQuestMoving=true;}
  const damp=reduce.matches?1:1-Math.exp(-dt*9);trueMix=mix(trueMix,showTrue?1:0,damp);if(Math.abs(trueMix-Number(showTrue))<.0005)trueMix=Number(showTrue);turn=mix(turn,yaw,damp);tilt=mix(tilt,pitch,damp);peek=mix(peek,peekTo,damp);
  const speedNow=dt?(travel-previous)/dt:0;previous=travel;speed=mix(speed,speedNow,1-Math.exp(-dt*10));phase+=speed*dt*7.6;
@@ -402,6 +509,13 @@ function run(ms){
  if(intensity>.002){for(let j=0;j<streaks.length;j++){let [x,y,z]=streaks[j],a=((z+phase)%100+100)%100-92,l=(Math.sign(speed)||1)*(.2+intensity*3.4);fast.set([x,y,a,x,y,a-l],j*6)}warpGeo.attributes.position.needsUpdate=true}
  let log=maps(travel,k=>cards[k].pos), ref=maps(travel,largeAt);
  // One ruler in projected screen units. Move every object together as the log camera travels.
+ lensStars.visible=Boolean(lensMode&&!inspectMode&&opticalFrame);
+ if(lensStars.visible){
+  opticalDraw(log,i);
+  const exponent=Math.floor(log);
+  if(exponent!==lastExponent){lastExponent=exponent;$('distance').textContent='真实尺度导航';}
+  renderer.render(scene,optical);return;
+ }
  if(!inspectMode)compare.show(Math.round(wanted),showTrue);
  const slots=inspectMode?null:compare.positions(world);
  let base=Math.min(W*.245,H*.43), left=clamp(i-1,0,L-2), right=left+2;
@@ -464,4 +578,4 @@ for(const [title,starts,ends] of [['微观和身边',0,bridgeStart],['跑道到�
 const sourceList=$('waypointSources');for(const c of cards){if(!c.source)continue;
  const a=document.createElement('a');a.href=c.source;a.target='_blank';a.rel='noopener';a.textContent=c.sourceLabel;sourceList.append(a);
 }
-compare.show(start,showTrue);renderer.setAnimationLoop(run);facts(start);
+renderer.setAnimationLoop(run);facts(start);
