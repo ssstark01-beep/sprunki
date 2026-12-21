@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#fff8ed">
-<meta name="description" content="选一个喜欢的世界：幼儿与小学、节奏盒子、植物大战僵尸。">
+<meta name="description" content="宇宙尺度、六款小游戏、幼儿与小学、节奏盒子和植物大战僵尸。">
 <title>小小探索站｜选一个世界</title>
 <style>
 :root{color-scheme:light}
@@ -61,20 +61,68 @@
   .realm-audio{top:8px;right:7px;width:40px;height:40px;border-radius:12px}
 }
 @media(prefers-reduced-motion:reduce){.realm-art{transition:none}}
+
+.home-title{padding-block:12px 23px}.home-title h1{font-size:clamp(36px,5.3vw,66px)}
+.home-features{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(15px,2.2vw,28px);margin-bottom:24px}
+.realm-cosmos{--ink:#23396d;--soft:#e4edff;--paint:#b4d0ff}
+.realm-games{--ink:#713728;--soft:#ffe7c8;--paint:#ffb881}
+.home-features .feature-hero{display:grid;grid-template-columns:minmax(100px,45%) 1fr;gap:10px;align-items:center;justify-content:initial;min-height:147px;text-align:left;padding:13px 46px 13px 12px}
+.feature-art{position:relative;display:grid;place-items:center;width:100%;height:118px}
+.feature-copy{min-width:0}.feature-copy .feature-kicker{font-weight:900;font-size:13px;line-height:1.1}.feature-copy h2{font-size:clamp(25px,3.5vw,48px);line-height:1.05;margin:5px 0}.feature-copy p{line-height:1.2;font-size:14px}
+.planet-art img{max-height:113px;width:113px;height:113px;object-fit:cover;border-radius:50%;border:2px solid #335994;box-shadow:0 7px 0 #254d9c4d}
+.planet-art span{position:absolute;top:4%;right:12%;font-size:28px;color:#fff9af;text-shadow:1px 2px #587bb2}
+.game-art{isolation:isolate}.game-art img{position:absolute;left:calc(50% - 68px);width:79px;height:79px;object-fit:cover;top:19px;border:2px solid #713728;border-radius:16px;transform:rotate(-12deg);box-shadow:3px 4px #713728}
+.game-art img+img{left:calc(50% - 3px);width:85px;height:85px;top:14px;transform:rotate(11deg)}
+.feature-games-links{grid-template-columns:repeat(3,minmax(0,1fr));padding:8px;gap:6px}
+.feature-games-links a{min-height:40px;font-size:13px;justify-content:flex-start;padding:3px 4px}
+.feature-games-links a::after{display:none}.feature-games-links img{object-fit:contain;border-radius:6px;flex:none;width:27px;height:27px}
+.home-features .realm-links{align-content:center}
+@media(min-width:721px){.home-realms .realm-hero{min-height:187px}.home-realms .realm-art{height:112px;transform:scale(.8)}}
+@media(max-width:720px){.home-features{grid-template-columns:repeat(2,minmax(0,1fr));max-width:470px;margin:0 auto 19px;gap:10px}.home-features .feature-hero{display:flex;min-height:130px;flex-direction:column;justify-content:flex-end;padding:7px 4px;text-align:center;gap:3px}.feature-art{height:64px}.planet-art img{width:63px;height:63px}.planet-art span{font-size:18px;right:20%}.game-art img{width:51px;height:51px;left:calc(50% - 44px);top:8px;border-radius:10px;box-shadow:2px 3px #713728}.game-art img+img{width:53px;height:53px;top:4px}.feature-copy .feature-kicker{font-size:11px}.feature-copy h2{font-size:23px;margin:1px 0 3px}.feature-copy p{font-size:11px}.home-features .realm-audio{width:34px;height:34px;top:5px;right:5px;border-radius:9px}.home-features .realm-audio svg{width:18px;height:18px}.home-features .realm-links{grid-template-columns:repeat(2,minmax(0,1fr));padding:5px;gap:4px;align-content:start}.home-features .realm-links a{font-size:11px;padding:3px;min-height:37px}.home-features .realm-links a::after{display:none}.feature-games-links a{flex-direction:column;align-items:center;justify-content:center;line-height:1.05;gap:2px}.feature-games-links img{width:22px;height:22px}}
+.cosmos-caption{grid-column:1/-1;font-weight:800;line-height:1.4;color:var(--ink);padding:2px 5px}.cosmos-caption small{font-size:12px}@media(max-width:720px){.home-features .realm-cosmos .realm-links{grid-template-columns:minmax(0,1fr)}.home-features .realm-cosmos .realm-links a{padding-inline:7px;min-height:39px;font-size:12px}.home-features .feature-games-links a{min-height:43px}}
 </style>
 <link rel="stylesheet" href="kids-interactions.css?v=worlds1"><script defer src="kids-interactions.js?v=worlds1"></script></head>
 <body class="kids-home">
-<a class="home-skip" href="#main">跳到三个世界</a>
+<a class="home-skip" href="#main">跳到五个板块</a>
 <header class="home-shell home-top">
 <a class="home-brand" href="./" aria-current="page"><span class="home-brand-icon" aria-hidden="true">✦</span>小小探索站</a>
 <button type="button" data-kf-settings>指针和声音</button>
 </header>
 <main class="home-shell" id="main">
-<div class="home-title"><h1>今天去哪里玩？</h1><p>挑一个你喜欢的世界，点进去！</p></div>
-<div id="home-voice-status" class="home-voice-status" role="status" aria-live="polite"></div><div class="home-realms">
+<div class="home-title"><h1>今天去哪里玩？</h1><p>想比大小，还是想打拍子？点图片就能进去。</p></div>
+<div id="home-voice-status" class="home-voice-status" role="status" aria-live="polite"></div>
+<div class="home-features" aria-label="今天先玩这两个">
+<section id="cosmos" class="realm realm-cosmos" aria-labelledby="cosmos-home-title">
+<button type="button" class="realm-audio" data-kf-read="宇宙尺度。从小粒子一路看到宇宙，还能把四样东西放在一起比。" aria-label="朗读：宇宙尺度" aria-describedby="home-voice-status"><svg width="23" height="23" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9h4l4-4v14l-4-4H3zM15 8a5 5 0 0 1 0 8m3-10a8 8 0 0 1 0 12"/></svg></button>
+<a class="realm-hero feature-hero" href="cosmos/" data-kf-say="宇宙尺度。打开宇宙缩放舱，四样东西一起比。">
+  <div class="feature-art planet-art" aria-hidden="true"><img src="cosmos/imagery/earth.webp" alt="" width="150" height="150"><span>✦</span></div>
+  <div class="feature-copy"><span class="feature-kicker">宇宙缩放舱</span><h2 id="cosmos-home-title">宇宙尺度</h2><p>四样东西一起比</p></div>
+</a>
+<ul class="realm-links">
+<li><a href="cosmos/" data-kf-say="打开宇宙缩放舱。"><span><span class="link-glyph" aria-hidden="true">◎</span> 开始探索</span></a></li>
+<li><a href="cosmos/?at=weblens" data-kf-say="去宇宙网，看看斯隆长城有多大。"><span><span class="link-glyph" aria-hidden="true">✦</span> 看宇宙网</span></a></li>
+<li class="cosmos-caption"><small>从电子到可观测宇宙<br>60 个尺度</small></li>
+</ul>
+</section>
+<section id="games" class="realm realm-games" aria-labelledby="games-home-title">
+<button type="button" class="realm-audio" data-kf-read="小游戏。听一听，猜一猜，或者跟着伙伴打拍子。这里有六款。" aria-label="朗读：小游戏" aria-describedby="home-voice-status"><svg width="23" height="23" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9h4l4-4v14l-4-4H3zM15 8a5 5 0 0 1 0 8m3-10a8 8 0 0 1 0 12"/></svg></button>
+<a class="realm-hero feature-hero" href="rhythm.html" data-kf-say="小游戏。挑一个节奏游戏玩。">
+  <div class="feature-art game-art" aria-hidden="true"><img src="assets/original-clukr-phase1.png" alt="" width="75" height="75"><img src="assets/original-simon-phase1.png" alt="" width="83" height="83"></div>
+  <div class="feature-copy"><span class="feature-kicker">节拍游乐场</span><h2 id="games-home-title">小游戏</h2><p>六款都可以直接点开</p></div>
+</a>
+<ul class="realm-links feature-games-links">
+<li><a href="rhythm-play.html?mode=echo" data-kf-say="节拍接龙。听一遍，再照着点。"><img src="assets/original-funbot-phase1.png" alt="" width="27" height="27"><span>节拍接龙</span></a></li>
+<li><a href="rhythm-play.html?mode=ear" data-kf-say="谁在接拍。听声音猜伙伴。"><img src="assets/original-clukr-phase1.png" alt="" width="27" height="27"><span>谁在接拍</span></a></li>
+<li><a href="rhythm-play.html?mode=phase" data-kf-say="变身接力。找出变身的伙伴。"><img src="assets/original-vineria-phase1.png" alt="" width="27" height="27"><span>变身接力</span></a></li>
+<li><a href="rhythm-play.html?mode=rush" data-kf-say="节奏冲刺。看准节拍点下去。"><img src="assets/original-oren-phase1.png" alt="" width="27" height="27"><span>节奏冲刺</span></a></li>
+<li><a href="rhythm-play.html?mode=repair" data-kf-say="补上缺拍。找出少掉的一拍。"><img src="assets/original-simon-phase1.png" alt="" width="27" height="27"><span>补上缺拍</span></a></li>
+<li><a href="rhythm-play.html?mode=remix" data-kf-say="混音工坊。拼一段自己的音乐。"><img src="assets/original-pinki-phase1.png" alt="" width="27" height="27"><span>混音工坊</span></a></li>
+</ul>
+</section></div>
+<div class="home-realms" aria-label="学习和角色图鉴">
 <section id="learn" class="realm realm-study" aria-labelledby="study-title">
-<button type="button" class="realm-audio" data-kf-read="幼儿与小学。学数学、找故事，还可以去太空探索！" aria-label="朗读：幼儿与小学" aria-describedby="home-voice-status"><svg width="23" height="23" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9h4l4-4v14l-4-4H3zM15 8a5 5 0 0 1 0 8m3-10a8 8 0 0 1 0 12"/></svg></button>
-<a class="realm-hero" href="curriculum.html" data-kf-say="幼儿与小学。学数学、找故事，还可以去太空探索！">
+<button type="button" class="realm-audio" data-kf-read="幼儿与小学。看成长课程，找每天的学习资料。" aria-label="朗读：幼儿与小学" aria-describedby="home-voice-status"><svg width="23" height="23" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9h4l4-4v14l-4-4H3zM15 8a5 5 0 0 1 0 8m3-10a8 8 0 0 1 0 12"/></svg></button>
+<a class="realm-hero" href="curriculum.html" data-kf-say="幼儿与小学。看成长课程，找每天的学习资料。">
 <div class="realm-art" aria-hidden="true">
 <svg viewBox="0 0 250 160" role="presentation" fill="none"><ellipse cx="125" cy="135" rx="88" ry="10" fill="#bd813d" opacity=".23"/><path d="M31 46Q80 27 125 56Q170 27 219 46L208 127Q159 114 125 143Q90 114 43 127Z" fill="#ef8263" stroke="#633f24" stroke-width="4" stroke-linejoin="round"/><path d="M35 35Q88 24 125 53Q162 24 215 35L204 114Q156 105 125 136Q95 105 46 114Z" fill="#fff9e8" stroke="#633f24" stroke-width="4" stroke-linejoin="round"/><path d="M125 54v78M55 67q29-4 50 10M58 86q29-4 46 9M149 77q26-15 45-10M150 95q25-15 42-10" stroke="#a97752" stroke-width="4" stroke-linecap="round"/><path d="M171 12l6 11 13 2-9 9 2 13-12-6-12 6 2-13-9-9 13-2Z" fill="#69c8ed" stroke="#633f24" stroke-width="3" stroke-linejoin="round"/><circle cx="56" cy="21" r="8" fill="#af8bed" stroke="#633f24" stroke-width="3"/><path d="M222 54l10-10m-5 32 11-1M21 70l-9-7" stroke="#633f24" stroke-width="3" stroke-linecap="round"/></svg>
 </div>
@@ -82,19 +130,17 @@
 <ul class="realm-links">
 <li><a href="curriculum.html" data-kf-say="成长课程。"><span><span aria-hidden="true" class="realm-glyph">📖</span>成长课程</span></a></li>
 <li><a href="learning.html" data-kf-say="每日资料。"><span><span aria-hidden="true" class="realm-glyph">📄</span>每日资料</span></a></li>
-<li><a href="cosmos/" data-kf-say="宇宙缩放舱。从很小很小的粒子，一直看到宇宙！"><span><span aria-hidden="true" class="realm-glyph">🪐</span>宇宙缩放舱</span></a></li>
 </ul>
 </section>
 <section id="rhythm" class="realm realm-rhythm" aria-labelledby="rhythm-title">
-<button type="button" class="realm-audio" data-kf-read="节奏盒子。来玩音乐小游戏！" aria-label="朗读：节奏盒子" aria-describedby="home-voice-status"><svg width="23" height="23" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9h4l4-4v14l-4-4H3zM15 8a5 5 0 0 1 0 8m3-10a8 8 0 0 1 0 12"/></svg></button>
-<a class="realm-hero" href="rhythm.html" data-kf-say="节奏盒子。来玩音乐小游戏！">
+<button type="button" class="realm-audio" data-kf-read="节奏盒子。看画廊、选角色、自己编音乐。" aria-label="朗读：节奏盒子" aria-describedby="home-voice-status"><svg width="23" height="23" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9h4l4-4v14l-4-4H3zM15 8a5 5 0 0 1 0 8m3-10a8 8 0 0 1 0 12"/></svg></button>
+<a class="realm-hero" href="player.html" data-kf-say="节奏盒子。看画廊、选角色、自己编音乐。">
 <div class="realm-art">
 <img class="rhythm-pic rhythm-oren" src="assets/original-oren-phase1.png" width="144" height="144" alt="Oren">
 <img class="rhythm-pic rhythm-funbot" src="assets/original-funbot-phase1.png" width="144" height="144" alt="Fun Bot">
 </div>
-<h2 id="rhythm-title">节奏盒子</h2><p>选伙伴，一起打拍子</p></a>
+<h2 id="rhythm-title">节奏盒子</h2><p>找角色，听它的声音</p></a>
 <ul class="realm-links">
-<li><a href="rhythm.html" data-kf-say="节奏小游戏。"><span><span aria-hidden="true" class="realm-glyph">🎮</span>节奏小游戏</span></a></li>
 <li><a href="game.html" data-kf-say="音乐工坊。"><span><span aria-hidden="true" class="realm-glyph">♫</span>音乐工坊</span></a></li>
 <li><a href="player.html" data-kf-say="选伙伴。"><span><span aria-hidden="true" class="realm-glyph">★</span>选伙伴</span></a></li>
 <li><a href="gallery.html" data-kf-say="每日画廊。"><span><span aria-hidden="true" class="realm-glyph">▧</span>每日画廊</span></a></li>
