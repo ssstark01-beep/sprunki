@@ -13,7 +13,7 @@
   const keys = {cursor:'kf.cursor.v1', speech:'kf.hoverVoice.v1'};
   const selectors = '[data-kf-say], nav a[href], a.game-card[href], a.kids-game-card[href]';
   const silentArea = '[data-kf-no-speech], [data-kf-no-tools], [data-cosmic-game], #cosmicGame, [inert], [aria-hidden=true], [hidden]';
-  const readingControls = '[data-kf-read],[data-kf-settings],#kfPreferences';
+  const readingControls = '[data-kf-read],[data-kf-settings],[data-kf-voice-toggle],#kfPreferences';
   const precise = typeof matchMedia==='function' ? matchMedia('(any-hover: hover) and (any-pointer: fine)') : {matches:false};
   const get = key => { try { return localStorage.getItem(key); } catch { return null; } };
   const set = (key,value) => { try { localStorage.setItem(key,value); } catch { /* in-memory setting still applies */ } };
@@ -23,9 +23,9 @@
   };
   const speech = !speechExcluded && typeof window.speechSynthesis!=='undefined' && typeof window.SpeechSynthesisUtterance==='function'
     ? window.speechSynthesis : null;
-  const prefersVoice = () => get(keys.speech)==='on' && !!speech;
+  const prefersVoice = () => get(keys.speech)!=='off';
   let cursor = get(keys.cursor); if(!hasOwn(cursor)) cursor='system';
-  let speechOn = prefersVoice(), armed=false, mouseTarget=null, focusTarget=null, pending=null;
+  let speechOn = prefersVoice(), armed=true, mouseTarget=null, focusTarget=null, pending=null;
   let owned=null, lastText='', lastAt=0, returnFocus=null, modality='none';
   const button = (text, className) => {
     const b=document.createElement('button'); b.type='button'; b.textContent=text;
@@ -37,7 +37,7 @@
     <section aria-labelledby="kfCursorTitle"><h3 id="kfCursorTitle">鼠标样式</h3><p id="kfCursorHelp" class="kf-tools-muted"></p>
     <div class="kf-cursor-options" role="group" aria-label="选择鼠标样式"></div></section>
     <section class="kf-tools-block" aria-labelledby="kfSpeechTitle"><div class="kf-toggle-row"><div>
-    <h3 id="kfSpeechTitle">中文朗读</h3><p class="kf-tools-muted">开启后，鼠标停一会儿或用键盘选中，就会读出短提示。</p></div>
+    <h3 id="kfSpeechTitle">中文朗读</h3><p class="kf-tools-muted">默认开启。鼠标停一会儿或用键盘选中会读出短提示；也可以在首页关闭。</p></div>
     <button type="button" class="kf-speech-toggle" aria-pressed="false">开启悬停朗读</button></div>
     <p class="kf-tools-muted" style="margin-top:9px">手机可以点下面的朗读按钮，原来的入口仍然一次点开。</p>
     <div class="kf-speech-targets" aria-label="点一下读这个页面的入口"></div>
@@ -48,6 +48,7 @@
   const choices=dialog.querySelector('.kf-cursor-options'), toggle=dialog.querySelector('.kf-speech-toggle');
   const readList=dialog.querySelector('.kf-speech-targets'), status=dialog.querySelector('#kfToolStatus');
   const launchers=[...document.querySelectorAll('[data-kf-settings]')];
+  const quickToggles=[...document.querySelectorAll('[data-kf-voice-toggle]')];
   if(!launchers.length){
     const launcher=button('游乐设置','kf-tools-launcher');
     launcher.setAttribute('data-kf-settings','');document.body.append(launcher);launchers.push(launcher);
@@ -79,7 +80,8 @@
   }
   function syncVoice(){
     toggle.setAttribute('aria-pressed',String(speechOn));
-    toggle.disabled=!speech;
+    for(const quick of quickToggles){quick.setAttribute('aria-pressed',String(speechOn));quick.textContent=speechOn?'朗读开':'朗读关';}
+    toggle.disabled=false;
     toggle.textContent=speechOn?'关闭悬停朗读':'开启悬停朗读';
     if(speechExcluded) setStatus('这一页由游戏自己播放声音。');
     else if(!speech) setStatus('这个浏览器没有朗读功能，页面文字和游戏可以正常使用。');
@@ -115,7 +117,7 @@
     owned=u;lastText=text;lastAt=Date.now();
     const clear=()=>{if(owned===u)owned=null;};
     u.onend=clear;
-    u.onerror=()=>{if(owned!==u)return;clear();setStatus('这次没有播出，可再点一次朗读。');};
+    u.onerror=e=>{if(owned!==u)return;clear();if(e.error==='not-allowed'){armed=false;syncVoice();}else setStatus('这次没有播出，可再点一次朗读。');};
     try{speech.speak(u);setStatus('');return true;}catch{clear();setStatus('浏览器暂时没有播放语音。');return false;}
   }
   function describe(target){
@@ -135,7 +137,7 @@
     return describe(el)?el:null;
   }
   function schedule(el,kind){
-    if(!speechOn||!armed||!el||dialog.open)return;
+    if(!speech||!speechOn||!armed||!el||dialog.open)return;
     if(pending!==null)clearTimeout(pending);
     pending=setTimeout(()=>{
       pending=null;
@@ -176,13 +178,13 @@
     launcher.setAttribute('aria-controls','kfPreferences');
     launcher.addEventListener('click',e=>{e.preventDefault();openDialog(launcher);});
   }
-  toggle.addEventListener('click',()=>{
-    if(!speech)return;
+  function toggleAutoReading(){
     speechOn=!speechOn;armed=speechOn;set(keys.speech,speechOn?'on':'off');stop();
     setStatus(speechOn?'把鼠标停在入口上试试。':'已关闭悬停朗读。');
     syncVoice();
-    if(speechOn) say('悬停朗读已开启。',true);
-  });
+  }
+  toggle.addEventListener('click',toggleAutoReading);
+  for(const quick of quickToggles) quick.addEventListener('click',toggleAutoReading);
   syncVoice();
   document.addEventListener('pointerdown',event=>{
     if(!event.isTrusted)return;modality=event.pointerType==='touch'?'touch':'pointer';
@@ -232,6 +234,6 @@
   document.addEventListener('visibilitychange',()=>{if(document.hidden)stop();});
   addEventListener('storage',event=>{
     if(event.key===keys.cursor)applyCursor(get(keys.cursor));
-    if(event.key===keys.speech){speechOn=prefersVoice();armed=false;stop();syncVoice();}
+    if(event.key===keys.speech){speechOn=prefersVoice();armed=speechOn;stop();syncVoice();}
   });
 })();
