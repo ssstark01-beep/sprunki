@@ -1,0 +1,237 @@
+/* Kids site preferences: no dependencies, persistent per origin, no tracking. */
+(() => {
+  'use strict';
+  const root = document.documentElement;
+  if (root.dataset.kfToolsReady !== undefined ||
+      root.matches('[data-kf-no-tools]') || document.body?.matches('[data-kf-no-tools]')) return;
+  const speechExcluded = root.matches('[data-kf-no-speech]') || document.body?.matches('[data-kf-no-speech]') ||
+      /(?:^|\/)(?:cosmic(?:-zoom(?:-safari)?)?|cosmos|universe|space-scale|space)(?:\/|\.html$|$)/i.test(location.pathname);
+  root.dataset.kfToolsReady = 'true';
+
+  const names = {system:'系统',star:'星星',rocket:'火箭',paw:'猫爪',note:'音符'};
+  const hasOwn = key => Object.prototype.hasOwnProperty.call(names,key);
+  const keys = {cursor:'kf.cursor.v1', speech:'kf.hoverVoice.v1'};
+  const selectors = '[data-kf-say], nav a[href], a.game-card[href], a.kids-game-card[href]';
+  const silentArea = '[data-kf-no-speech], [data-kf-no-tools], [data-cosmic-game], #cosmicGame, [inert], [aria-hidden=true], [hidden]';
+  const readingControls = '[data-kf-read],[data-kf-settings],#kfPreferences';
+  const precise = typeof matchMedia==='function' ? matchMedia('(any-hover: hover) and (any-pointer: fine)') : {matches:false};
+  const get = key => { try { return localStorage.getItem(key); } catch { return null; } };
+  const set = (key,value) => { try { localStorage.setItem(key,value); } catch { /* in-memory setting still applies */ } };
+  const compact = (text,max=74) => {
+    const chars=Array.from(String(text||'').replace(/\s+/g,' ').trim());
+    return chars.length>max ? chars.slice(0,max).join('')+'…' : chars.join('');
+  };
+  const speech = !speechExcluded && typeof window.speechSynthesis!=='undefined' && typeof window.SpeechSynthesisUtterance==='function'
+    ? window.speechSynthesis : null;
+  const prefersVoice = () => get(keys.speech)==='on' && !!speech;
+  let cursor = get(keys.cursor); if(!hasOwn(cursor)) cursor='system';
+  let speechOn = prefersVoice(), armed=false, mouseTarget=null, focusTarget=null, pending=null;
+  let owned=null, lastText='', lastAt=0, returnFocus=null, modality='none';
+  const button = (text, className) => {
+    const b=document.createElement('button'); b.type='button'; b.textContent=text;
+    if(className) b.className=className; return b;
+  };
+  const html = `<div class="kf-panel">
+    <header class="kf-tools-top"><div><h2 id="kfToolTitle">游乐设置</h2><p class="kf-tools-muted">选一个喜欢的鼠标，也可以听听按钮在说什么。</p></div>
+    <button type="button" class="kf-tools-dismiss">关上</button></header>
+    <section aria-labelledby="kfCursorTitle"><h3 id="kfCursorTitle">鼠标样式</h3><p id="kfCursorHelp" class="kf-tools-muted"></p>
+    <div class="kf-cursor-options" role="group" aria-label="选择鼠标样式"></div></section>
+    <section class="kf-tools-block" aria-labelledby="kfSpeechTitle"><div class="kf-toggle-row"><div>
+    <h3 id="kfSpeechTitle">中文朗读</h3><p class="kf-tools-muted">开启后，鼠标停一会儿或用键盘选中，就会读出短提示。</p></div>
+    <button type="button" class="kf-speech-toggle" aria-pressed="false">开启悬停朗读</button></div>
+    <p class="kf-tools-muted" style="margin-top:9px">手机可以点下面的朗读按钮，原来的入口仍然一次点开。</p>
+    <div class="kf-speech-targets" aria-label="点一下读这个页面的入口"></div>
+    <p class="kf-tools-muted" id="kfToolStatus" role="status" aria-live="polite"></p></section></div>`;
+  const dialog=document.createElement('dialog'); dialog.className='kf-preferences';dialog.id='kfPreferences';
+  dialog.setAttribute('aria-labelledby','kfToolTitle');dialog.innerHTML=html;document.body.append(dialog);
+  const close=dialog.querySelector('.kf-tools-dismiss'), cursorHelp=dialog.querySelector('#kfCursorHelp');
+  const choices=dialog.querySelector('.kf-cursor-options'), toggle=dialog.querySelector('.kf-speech-toggle');
+  const readList=dialog.querySelector('.kf-speech-targets'), status=dialog.querySelector('#kfToolStatus');
+  const launchers=[...document.querySelectorAll('[data-kf-settings]')];
+  if(!launchers.length){
+    const launcher=button('游乐设置','kf-tools-launcher');
+    launcher.setAttribute('data-kf-settings','');document.body.append(launcher);launchers.push(launcher);
+  }
+  const options = Object.entries(names).map(([id,name])=>{
+    const option=button('','kf-cursor-option');option.dataset.kfStyle=id;
+    option.setAttribute('aria-label',name);
+    const image=document.createElement('span');image.className='kf-cursor-preview';image.dataset.style=id;
+    image.setAttribute('aria-hidden','true'); if(id==='system')image.textContent='↖';
+    const check=document.createElement('span');check.className='kf-selected-mark';check.textContent='✓';check.setAttribute('aria-hidden','true');
+    option.append(image,document.createTextNode(name),check);
+    option.addEventListener('click',()=>applyCursor(id,true));
+    choices.append(option);return option;
+  });
+  function applyCursor(mode,remember=false) {
+    cursor=hasOwn(mode)?mode:'system';
+    root.dataset.kfCursor=cursor;
+    root.toggleAttribute('data-kf-custom-cursor',cursor!=='system');
+    if(remember) set(keys.cursor,cursor);
+    for(const o of options){const selected=o.dataset.kfStyle===cursor;o.setAttribute('aria-pressed',String(selected));o.lastElementChild.hidden=!selected;}
+    cursorHelp.textContent='当前：'+names[cursor]+'。'+(precise.matches?'点一个样式，鼠标马上换装。':'触屏可以预览和保存；接上鼠标才会显示。');
+  }
+  if(speechExcluded){dialog.querySelector('#kfSpeechTitle').closest('section').hidden=true;}
+  applyCursor(cursor);
+  precise.addEventListener?.('change',()=>applyCursor(cursor));
+
+  function setStatus(text){
+    if(status.textContent!==text) status.textContent=text;
+  }
+  function syncVoice(){
+    toggle.setAttribute('aria-pressed',String(speechOn));
+    toggle.disabled=!speech;
+    toggle.textContent=speechOn?'关闭悬停朗读':'开启悬停朗读';
+    if(speechExcluded) setStatus('这一页由游戏自己播放声音。');
+    else if(!speech) setStatus('这个浏览器没有朗读功能，页面文字和游戏可以正常使用。');
+    else if(speechOn&&!armed) setStatus('朗读已开启，先在页面点一下再使用。');
+  }
+  function stop(cancelSchedule=true){
+    if(cancelSchedule&&pending!==null){clearTimeout(pending);pending=null;}
+    const record=owned;owned=null;
+    if(record) speech.cancel(); // only cancel when our own utterance was accepted
+  }
+  function getChineseVoice(){
+    const voices=speech?.getVoices?.()??[];
+    const score=v=>{
+      const lang=String(v.lang||'').replace('_','-').toLowerCase();
+      if(!/^(?:zh|cmn|yue)(?:-|$)/.test(lang)) return -1;
+      // Local voices are preferred. Never use remote synthesis for browsing labels.
+      if(v.localService===false) return -1;
+      if(/^zh-(?:cn|hans)(?:-|$)|^cmn(?:-|$)/.test(lang)) return 4;
+      if(/^zh-(?:tw|hant)(?:-|$)/.test(lang)) return 3;
+      return /^yue|zh-hk/.test(lang)?1:2;
+    };
+    return voices.reduce((best,v)=>score(v)>=0&&(!best||score(v)>score(best))?v:best,null);
+  }
+  function say(text,explicit=false){
+    text=compact(text);
+    if(!text||!speech||document.hidden||(!explicit&&(!speechOn||!armed)))return false;
+    if(!explicit&&text===lastText&&Date.now()-lastAt<1850)return false;
+    const voice=getChineseVoice();
+    if(!voice){setStatus('没有可用的本机中文语音。');return false;}
+    if(!owned&&(speech.speaking||speech.pending)){if(explicit)setStatus('另一段声音正在播放，可以等它播完。');return false;}
+    stop(); const u=new SpeechSynthesisUtterance(text);
+    u.voice=voice;u.lang=voice.lang||'zh-CN';u.rate=.88;u.pitch=1;
+    owned=u;lastText=text;lastAt=Date.now();
+    const clear=()=>{if(owned===u)owned=null;};
+    u.onend=clear;
+    u.onerror=()=>{if(owned!==u)return;clear();setStatus('这次没有播出，可再点一次朗读。');};
+    try{speech.speak(u);setStatus('');return true;}catch{clear();setStatus('浏览器暂时没有播放语音。');return false;}
+  }
+  function describe(target){
+    if(!(target instanceof Element)||target.closest(silentArea))return '';
+    if(target.matches(readingControls)&&!target.hasAttribute('data-kf-read'))return '';
+    const explicit=target.getAttribute('data-kf-say');
+    const caption=target.querySelector('h2,h3,[data-kf-title]')?.textContent;
+    const safe=explicit||target.getAttribute('aria-label')||caption||
+      (target.matches('nav a[href],h1')?target.textContent:'');
+    const text=compact(safe);
+    return /[\u3400-\u9fff]/.test(text)?text:'';
+  }
+  function findTarget(target){
+    if(!(target instanceof Element) || target.closest(readingControls)) return null;
+    const el=target.closest(selectors);
+    if(!el||el.closest(silentArea)||el.matches(':disabled,[aria-disabled=true]'))return null;
+    return describe(el)?el:null;
+  }
+  function schedule(el,kind){
+    if(!speechOn||!armed||!el||dialog.open)return;
+    if(pending!==null)clearTimeout(pending);
+    pending=setTimeout(()=>{
+      pending=null;
+      if(!el.isConnected||(kind==='keyboard'?focusTarget:mouseTarget)!==el)return;
+      say(describe(el));
+    },kind==='keyboard'?215:360);
+  }
+  function populateReadList(){
+    const seen=new Set();readList.replaceChildren();if(speechExcluded)return;
+    let candidates=[...document.querySelectorAll('[data-kf-say]'),...document.querySelectorAll(selectors)];
+    const heading=document.querySelector('main h1,h1');
+    if(heading)candidates.unshift(heading);
+    for(const el of candidates){
+      if(!el.getClientRects().length)continue;
+      const text=describe(el);if(!text||seen.has(text))continue;seen.add(text);
+      const b=button(compact(text,18));b.title=text;b.setAttribute('aria-label','朗读：'+text);b.disabled=!speech;
+      b.addEventListener('click',()=>say(text,true));readList.append(b);
+      if(seen.size>=9)break;
+    }
+    if(!seen.size){const p=document.createElement('p');p.className='kf-tools-muted';p.textContent='这一页没有可单独朗读的入口。';readList.append(p);}
+  }
+  function arm(){if(speechOn&&!armed){armed=true;syncVoice();}}
+  function openDialog(launch){
+    returnFocus=launch;stop();arm();populateReadList();syncVoice();
+    if(!dialog.open){if(typeof dialog.showModal==='function')dialog.showModal();else dialog.setAttribute('open','');}
+    close.focus();
+  }
+  function closeDialog(){
+    if(typeof dialog.close==='function')dialog.close();
+    else{dialog.removeAttribute('open');afterClose();}
+  }
+  function afterClose(){stop();mouseTarget=null;focusTarget=null;returnFocus?.focus();returnFocus=null;}
+  close.addEventListener('click',closeDialog);
+  dialog.addEventListener('close',afterClose);
+  dialog.addEventListener('click',e=>{if(e.target===dialog)closeDialog();});
+  for(const launcher of launchers){
+    launcher.setAttribute('aria-haspopup','dialog');
+    launcher.setAttribute('aria-controls','kfPreferences');
+    launcher.addEventListener('click',e=>{e.preventDefault();openDialog(launcher);});
+  }
+  toggle.addEventListener('click',()=>{
+    if(!speech)return;
+    speechOn=!speechOn;armed=speechOn;set(keys.speech,speechOn?'on':'off');stop();
+    setStatus(speechOn?'把鼠标停在入口上试试。':'已关闭悬停朗读。');
+    syncVoice();
+    if(speechOn) say('悬停朗读已开启。',true);
+  });
+  syncVoice();
+  document.addEventListener('pointerdown',event=>{
+    if(!event.isTrusted)return;modality=event.pointerType==='touch'?'touch':'pointer';
+    // A real click/press arms a persisted choice without affecting navigation.
+    if(!(event.target instanceof Element)||!event.target.closest(silentArea))arm();
+  },true);
+  document.addEventListener('keydown',event=>{
+    if(!event.isTrusted)return;modality='keyboard';
+    if(event.key==='Escape'&&dialog.open&&typeof dialog.showModal!=='function'){closeDialog();return;}
+    if(!(event.target instanceof Element)||!event.target.closest(silentArea))arm();
+  },true);
+  document.addEventListener('pointerover',event=>{
+    if(!['mouse','pen'].includes(event.pointerType)||!precise.matches)return;
+    const el=findTarget(event.target);
+    if(!el||el===mouseTarget)return;
+    stop();mouseTarget=el;schedule(el,'mouse');
+  },true);
+  document.addEventListener('pointerout',event=>{
+    if(!['mouse','pen'].includes(event.pointerType)||!mouseTarget)return;
+    if(event.relatedTarget instanceof Node&&mouseTarget.contains(event.relatedTarget))return;
+    stop();mouseTarget=null;
+  },true);
+  document.addEventListener('focusin',event=>{
+    if(modality!=='keyboard')return;
+    const el=findTarget(event.target);if(!el||el===focusTarget)return;
+    stop();focusTarget=el;schedule(el,'keyboard');
+  });
+  document.addEventListener('focusout',event=>{
+    if(!focusTarget||!focusTarget.contains(event.target))return;
+    if(event.relatedTarget instanceof Node&&focusTarget.contains(event.relatedTarget))return;
+    stop();focusTarget=null;
+  });
+  document.addEventListener('click',event=>{
+    if(!(event.target instanceof Element))return;
+    const control=event.target.closest('[data-kf-read]');
+    if(control&&!control.closest('#kfPreferences')&&!control.closest(silentArea)){
+      const text=control.getAttribute('data-kf-read')||control.getAttribute('aria-label')||control.textContent;
+      const statusId=control.getAttribute('aria-describedby');
+      const output=statusId&&document.getElementById(statusId);
+      const playing=say(text,true);
+      if(output) output.textContent=playing?'':status.textContent||'暂时不能播放中文朗读。';
+      return;
+    }
+    if(event.target.closest('a[href]'))stop();
+  },true);
+  addEventListener('pagehide',()=>stop());
+  document.addEventListener('visibilitychange',()=>{if(document.hidden)stop();});
+  addEventListener('storage',event=>{
+    if(event.key===keys.cursor)applyCursor(get(keys.cursor));
+    if(event.key===keys.speech){speechOn=prefersVoice();armed=false;stop();syncVoice();}
+  });
+})();

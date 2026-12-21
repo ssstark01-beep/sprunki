@@ -2,61 +2,112 @@
 <html lang="zh-CN">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#172953">
-<meta name="description" content="从电子探索到可观测宇宙，玩节奏小游戏，找学习资料和成长课程。">
-<title>小小探索站</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#fff8ed">
+<meta name="description" content="选一个喜欢的世界：幼儿与小学、节奏盒子、植物大战僵尸。">
+<title>小小探索站｜选一个世界</title>
 <style>
-:root{--ink:#182a50;--muted:#4b5974;--line:#dce5f5;--paper:#f3f7fe;--white:#fff;--accent:#4434a2;font-family:system-ui,"PingFang SC","Microsoft YaHei",sans-serif;color:var(--ink);background:var(--paper);line-height:1.55}
-*,*::before,*::after{box-sizing:border-box}body{margin:0}a{color:inherit;text-decoration:none}a:focus-visible{outline:3px solid #5b39c4;outline-offset:4px}.wrap{width:min(1120px,calc(100% - 48px));margin-inline:auto}.skip{position:absolute;top:8px;left:8px;background:#fff;padding:12px;transform:translateY(-200%);z-index:2}.skip:focus{transform:none}
-header{border-bottom:1px solid var(--line);background:#fff}.site-head{min-height:72px;display:flex;align-items:center;justify-content:space-between;gap:18px}.brand{display:flex;align-items:center;gap:10px;font-weight:850;font-size:1.14rem}.badge{width:41px;height:41px;display:grid;place-items:center;background:#4434a2;color:#fff;border-radius:13px}.badge svg{width:24px;height:24px}nav{display:flex;align-items:center;gap:12px;flex-wrap:wrap}nav a{padding:8px 10px;min-height:44px;display:grid;place-items:center;border-radius:10px;font-weight:650;color:#3d4b68}nav a:hover{background:#e7eefb}
-main{padding-block:clamp(34px,6.3vw,76px) 50px}.intro{max-width:42em;margin-bottom:28px}.intro h1{font-size:clamp(2.05rem,5.2vw,4rem);font-weight:870;line-height:1.12;letter-spacing:-.055em;margin:0 0 13px}.intro p{font-size:clamp(1rem,2vw,1.15rem);color:var(--muted);margin:0}
-.featured{display:grid;grid-template-columns:1.4fr 1fr;gap:16px}.feature{display:flex;flex-direction:column;isolation:isolate;min-width:0;min-height:242px;overflow:hidden;position:relative;border-radius:20px;padding:clamp(23px,3vw,35px);color:#fff;outline-offset:4px;background:#172953;transition:box-shadow .18s, transform .18s}.cosmos{background:radial-gradient(ellipse at 82% 20%,#354b87,#182e60 57%,#14244a)}.rhythm{background:linear-gradient(140deg,#663081,#49256a 60%,#361d53)}.hero-art{position:absolute;right:0;top:0;width:65%;height:100%;z-index:-1;pointer-events:none}.feature-copy{max-width:12.2em}.feature h2{font-size:clamp(1.55rem,3.1vw,2.3rem);margin:0 0 8px;line-height:1.2;font-weight:830;text-wrap:balance}.feature p{max-width:12.4em;color:#eef1ff;margin:0;font-size:.97rem}.feature .go{margin-top:auto;align-self:flex-start;padding:8px 15px;border:1px solid #ffffff69;background:#fff;color:#273760;border-radius:999px;font-weight:740;font-size:.95rem;white-space:nowrap}
-.heading{margin:34px 0 14px;display:flex;align-items:baseline;gap:12px}.heading h2{font-size:1.34rem;margin:0;letter-spacing:-.03em}.heading p{margin:0;color:var(--muted)}
-.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}.card{display:grid;grid-template-columns:64px 1fr;align-items:center;gap:14px;min-height:120px;background:#fff;border:1px solid var(--line);border-radius:16px;padding:15px;min-width:0;transition:box-shadow .18s, transform .18s}.card .icon{width:64px;height:64px;border-radius:15px;background:var(--bg);color:var(--fg);display:grid;place-items:center}.card .icon svg{width:46px;height:46px;overflow:visible}.card h3{font-size:1.15rem;font-weight:810;margin:0 0 4px;line-height:1.25}.card .detail{margin:0;color:var(--muted);font-size:.94rem;line-height:1.45}.feature:hover,.card:hover{transform:translateY(-3px);box-shadow:0 10px 22px #1b2c611c}.footer{border-top:1px solid var(--line);padding:18px 0 24px;color:var(--muted);font-size:.9rem}
-@media(max-width:767px){.featured{grid-template-columns:1fr}.feature{min-height:205px}.feature .go{margin-top:22px}.hero-art{width:59%}.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.card{grid-template-columns:55px 1fr;gap:11px}.card .icon{width:55px;height:55px}.card .icon svg{width:40px;height:40px}}
-@media(max-width:480px){.wrap{width:calc(100% - 30px)}.site-head{align-items:center;min-height:62px;gap:8px}.badge{width:34px;height:34px;border-radius:10px}.badge svg{width:20px;height:20px}.brand{gap:7px;font-size:1rem;white-space:nowrap}.site-head nav{gap:1px}.site-head nav a{font-size:.85rem;padding-inline:7px}.feature{border-radius:17px;min-height:192px}.feature-copy{max-width:10em}.feature p{max-width:10em}.hero-art{width:59%;right:-16px}.heading{display:block;margin-top:27px}.heading p{font-size:.92rem}.grid{grid-template-columns:1fr;gap:9px}.card{min-height:96px;padding:12px}}
-@media(prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;scroll-behavior:auto!important}.feature:hover,.card:hover{transform:none}}
+:root{color-scheme:light}
+*{box-sizing:border-box}
+ body.kids-home{margin:0;min-height:100vh;min-height:100svh;color:#26344d;background:radial-gradient(ellipse at 8% 2%,#ffe9c6 0,transparent 43%),radial-gradient(ellipse at 92% 0,#e9dcff 0,transparent 38%),#fffaf0;font:500 16px/1.5 system-ui,-apple-system,"PingFang SC","Microsoft YaHei",sans-serif}
+.home-shell{max-width:1320px;margin:auto;padding:0 clamp(16px,4vw,56px)}
+.home-top{min-height:72px;display:flex;gap:16px;justify-content:space-between;align-items:center}
+.home-brand{display:flex;align-items:center;gap:10px;color:#303951;text-decoration:none;font-size:19px;font-weight:900}
+.home-brand-icon{width:38px;height:38px;display:grid;place-items:center;border:2px solid #343e56;border-radius:12px;background:#ffd878;box-shadow:2px 3px #343e56;color:#26344d;font-size:26px}
+.home-top button{min-height:44px;padding:6px 14px;border:2px solid #564475;border-radius:999px;background:#fff;color:#41345b;line-height:1.3;font-family:inherit;font-size:15px;font-weight:800}
+.home-title{padding:clamp(15px,4vw,46px) 0 clamp(24px,4vw,47px);text-align:center}
+.home-title h1{margin:0;font-size:clamp(36px,5.9vw,78px);font-weight:950;letter-spacing:-.045em;line-height:1.08;color:#302750}
+.home-title p{margin:.65em 0 0;color:#554b68;font-size:clamp(16px,2.3vw,21px);font-weight:750}
+.home-realms{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(15px,2.2vw,30px);padding-bottom:32px}
+.realm{--ink:#3c2861;--soft:#f2e5ff;--paint:#daaefa;border:2px solid var(--ink);border-radius:26px;overflow:hidden;min-width:0;position:relative;background:#fff;box-shadow:4px 6px 0 var(--ink);display:flex;flex-direction:column}
+.realm-study{--ink:#63401f;--soft:#fff0ce;--paint:#ffc75c}
+.realm-garden{--ink:#214f3a;--soft:#dbf5de;--paint:#a2d989}
+.realm-hero{display:flex;flex-direction:column;align-items:center;justify-content:flex-end;padding:14px 10px 16px;position:relative;isolation:isolate;min-height:245px;color:var(--ink);background:radial-gradient(ellipse at 50% 42%,#fff9 0 35%,transparent 70%),var(--paint);text-decoration:none;text-align:center;border-bottom:2px solid var(--ink)}
+.realm-hero h2{font-weight:950;line-height:1.15;font-size:clamp(24px,2.9vw,38px);margin:3px 0 0;letter-spacing:-.055em}
+.realm-hero p{margin:5px 0 0;font-weight:800;font-size:15px}
+.realm-hero :focus-visible,.realm a:focus-visible,.home-top :focus-visible{outline:3px solid #2b69ce;outline-offset:2px}
+.realm-hero:focus-visible{outline-offset:-6px}
+.realm-art{width:min(100%,260px);height:151px;position:relative;display:grid;place-items:center;transition:transform 140ms}
+@media(hover:hover){.realm-hero:hover .realm-art{transform:translateY(-4px)}}
+.realm-hero:active .realm-art{transform:scale(.97)}
+.realm-study .realm-art svg{width:94%;height:145px}
+.rhythm-pic{position:absolute;width:121px;height:121px;border:3px solid #4d376e;border-radius:24px;box-shadow:3px 5px #4d376e;object-fit:cover;background:#f6d1f2}
+.rhythm-oren{left:8%;top:15px;transform:rotate(-12deg)}
+.rhythm-funbot{right:8%;top:12px;transform:rotate(11deg)}
+.realm-garden .realm-art img{width:143px;height:143px;object-fit:cover;border-radius:29px;border:3px solid var(--ink);box-shadow:3px 5px var(--ink);transform:rotate(-5deg);background:#def3ae}
+.realm-links{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-content:start;gap:9px;list-style:none;padding:14px;margin:0;flex:1;background:var(--soft)}
+.realm-links li{display:flex;min-width:0}
+.realm-links a{display:flex;width:100%;min-height:47px;align-items:center;justify-content:space-between;gap:4px;padding:6px 9px;border:1px solid var(--ink);border-radius:12px;background:white;color:var(--ink);font-weight:850;text-decoration:none;line-height:1.25}
+.realm-links a:hover{background:#fff9}
+.realm-glyph{display:inline-grid;place-items:center;width:1.15em;margin-right:4px;color:var(--ink)}
+.realm-links a::after{content:"›";font-family:system-ui;font-size:22px;line-height:1}
+.realm-audio{position:absolute;top:8px;right:8px;z-index:1;display:grid;place-items:center;width:44px;height:44px;border:2px solid var(--ink);border-radius:15px;background:#fff;color:var(--ink);box-shadow:1px 2px var(--ink);padding:0;cursor:pointer}.realm-audio:hover{background:var(--soft)}.realm-audio:active{transform:translateY(2px);box-shadow:none}.realm-audio:focus-visible{outline:3px solid #2b69ce;outline-offset:2px}.home-voice-status:not(:empty){max-width:650px;margin:10px auto;padding:8px 14px;text-align:center;background:#fff;border-radius:10px;color:#564475}
+.home-footer{padding:3px 0 24px;text-align:center;color:#5c5368;font-size:13px}
+.home-skip{position:absolute;z-index:10;top:8px;left:8px;padding:10px;background:white;transform:translateY(-200%)}
+.home-skip:focus{transform:none}
+@media(max-width:720px){.home-realms{grid-template-columns:1fr;max-width:470px;margin:auto;gap:20px}.realm-hero{min-height:214px}.realm-hero h2{font-size:32px}.home-title{text-align:left}.home-title h1{font-size:clamp(34px,8vw,52px)}}
+@media(max-width:360px){.realm-links{padding:10px;gap:7px}.realm-links a{font-size:14px;padding:6px}}
+@media(max-width:540px){
+  .home-top{min-height:58px}.home-title{padding:12px 0 18px}.home-title h1{font-size:34px}
+  .home-title p{margin:.28em 0 0;font-size:15px}.home-realms{gap:15px}
+  .realm-hero{display:grid;grid-template-columns:minmax(90px,36%) 1fr;grid-template-rows:1fr 1fr;align-items:center;min-height:124px;text-align:left;padding:8px 47px 8px 10px;column-gap:8px}
+  .realm-art{grid-row:1/3;width:100%;height:96px}.realm-hero h2{font-size:clamp(18px,5.33vw,25px);align-self:end;margin:0;letter-spacing:-.035em}
+  .realm-hero p{font-size:13px;line-height:1.25;align-self:start;margin:4px 0 0;white-space:nowrap}
+  .realm-study .realm-art svg{width:100%;height:96px}
+  .rhythm-pic{width:63px;height:63px;border-radius:11px;border-width:2px;box-shadow:2px 3px #4d376e}
+  .rhythm-oren{left:0;top:14px}.rhythm-funbot{right:0;top:20px}
+  .realm-garden .realm-art img{width:76px;height:76px;border-radius:14px;border-width:2px;box-shadow:2px 3px var(--ink)}
+  .realm-links{padding:8px;gap:6px}.realm-links a{min-height:40px}
+  .realm-audio{top:8px;right:7px;width:40px;height:40px;border-radius:12px}
+}
+@media(prefers-reduced-motion:reduce){.realm-art{transition:none}}
 </style>
-</head>
-<body>
-<a class="skip" href="#main">跳到主要内容</a>
-<header><div class="wrap site-head"><a class="brand" href="./" aria-current="page"><span class="badge" aria-hidden="true"><svg viewBox="0 0 30 30" fill="none"><circle cx="15" cy="15" r="7" fill="currentColor"/><ellipse cx="15" cy="15" rx="13" ry="5" transform="rotate(-31 15 15)" stroke="#c4edff" stroke-width="2"/></svg></span><span>小小探索站</span></a><nav aria-label="首页导航"><a href="#play">玩游戏</a><a href="#explore">找资料</a></nav></div></header>
-<main class="wrap" id="main">
-<div class="intro"><h1>今天想探索什么？</h1><p>飞进宇宙、组一支乐队，或者挑一张图带走。</p></div>
-<section class="featured" id="play" aria-label="游戏入口">
-<a class="feature cosmos" href="cosmos/">
-  <svg class="hero-art" viewBox="0 0 340 240" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">
-    <defs><radialGradient id="planet" cx="34%" cy="24%" r="76%"><stop stop-color="#f6edd8"/><stop offset=".52" stop-color="#b9aaf5"/><stop offset="1" stop-color="#746bbe"/></radialGradient><clipPath id="disc"><circle cx="226" cy="109" r="62"/></clipPath></defs>
-    <g fill="#c8d5ff"><circle cx="100" cy="34" r="2"/><circle cx="299" cy="47" r="2"/><circle cx="318" cy="127" r="1.6"/><circle cx="286" cy="175" r="2.1"/><circle cx="150" cy="20" r="1.4"/><circle cx="164" cy="184" r="1.9"/><circle cx="116" cy="130" r="1.1"/><circle cx="196" cy="203" r="1.4"/><circle cx="307" cy="207" r="1"/></g>
-    <ellipse cx="226" cy="110" rx="110" ry="29" transform="rotate(-24 226 110)" fill="none" stroke="#7c98ec" stroke-width="7"/>
-    <circle cx="226" cy="109" r="62" fill="url(#planet)"/>
-    <g clip-path="url(#disc)" fill="none" stroke-linecap="round"><path d="M155 78q48-19 138 7M158 93q68-12 139 11M150 113q50-12 150 12M149 129q57 7 145 19M166 146q59 1 107 17" stroke="#8069bd" stroke-opacity=".32" stroke-width="8"/><path d="M168 72q51-10 116 4m-127 30q52-13 133 10m-125 27q56 4 117 18" stroke="#f4d7be" stroke-opacity=".56" stroke-width="5"/></g>
-    <path d="M127 146c19 26 171-26 194-60" fill="none" stroke="#c4e2ff" stroke-width="7" stroke-linecap="round"/>
-    <circle cx="296" cy="38" r="10" fill="#ffdaa6"/><circle cx="299" cy="35" r="3" fill="#d5a98b" opacity=".8"/><circle cx="119" cy="58" r="6" fill="#93b5fa"/>
-  </svg>
-  <div class="feature-copy"><h2>宇宙缩放舱</h2><p>从电子飞到可观测宇宙，看不同东西到底差多大。</p></div><span class="go">开始探索</span>
-</a>
-<a class="feature rhythm" href="rhythm.html">
-  <svg class="hero-art" viewBox="0 0 254 240" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">
-    <circle cx="175" cy="121" r="82" fill="#ad74ce" opacity=".25"/><circle cx="175" cy="121" r="63" fill="none" stroke="#e6a4ee" stroke-width="1.5" opacity=".5"/><circle cx="175" cy="121" r="45" fill="none" stroke="#e6a4ee" stroke-width="1.5" opacity=".5"/>
-    <g transform="rotate(-12 174 118)"><rect x="115" y="65" width="116" height="113" rx="23" fill="#f1a67d"/><rect x="115" y="61" width="116" height="102" rx="20" fill="#ffcf8e"/><rect x="130" y="78" width="85" height="63" rx="11" fill="#69316f"/><path d="M141 112h12l7-14 9 25 11-22 9 11h14" fill="none" stroke="#ffcfd8" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><circle cx="167" cy="153" r="3" fill="#66307b"/><circle cx="182" cy="153" r="3" fill="#66307b"/></g><path d="M214 54V32l17-5v18m-113 157v-22l17-5v18" fill="none" stroke="#edb8f6" stroke-width="3"/><ellipse cx="208" cy="55" rx="7" ry="4" fill="#edb8f6"/><ellipse cx="225" cy="46" rx="7" ry="4" fill="#edb8f6"/><ellipse cx="112" cy="202" rx="7" ry="4" fill="#edb8f6"/><ellipse cx="129" cy="193" rx="7" ry="4" fill="#edb8f6"/>
-  </svg>
-  <div class="feature-copy"><h2>节拍游乐场</h2><p>听一听、接一拍，再把自己的节奏混出来。</p></div><span class="go">挑个小游戏</span>
-</a>
-</section>
-<section id="explore" aria-labelledby="entries">
-<div class="heading"><h2 id="entries">更多入口</h2><p>找喜欢的角色、图片和课程。</p></div>
-<div class="grid">
-<a class="card" href="curriculum.html" style="--bg:#e9e4fb;--fg:#6043a0"><span class="icon" aria-hidden="true"><svg viewBox="0 0 50 50" fill="none"><path d="M5 12l13-5 14 5 13-5v31l-13 5-14-5-13 5z" stroke="currentColor" stroke-width="2.3" stroke-linejoin="round"/><path d="M18 8v30m14-25v29" stroke="currentColor" stroke-width="2.1"/><path d="M9 31c9 4 7-12 16-9s7 9 15-4" stroke="#9252c8" stroke-width="2.7" stroke-linecap="round" stroke-dasharray="2 5"/><circle cx="39" cy="16" r="3" fill="#9252c8"/></svg></span><div><h3>成长课程</h3><p class="detail">看课程地图和每周教案。</p></div></a>
-<a class="card" href="learning.html" style="--bg:#deefff;--fg:#24548e"><span class="icon" aria-hidden="true"><svg viewBox="0 0 50 50" fill="none"><rect x="13" y="5" width="25" height="28" rx="4" fill="#fff" stroke="currentColor" stroke-width="2.3"/><path d="M18 13h15m-15 6h12m-12 6h10" stroke="#5a82cc" stroke-width="2" stroke-linecap="round"/><rect x="6" y="24" width="38" height="17" rx="5" fill="currentColor"/><path d="M16 35h19v11H16z" fill="#daeaff" stroke="currentColor" stroke-width="2"/><circle cx="37" cy="30" r="1.9" fill="#a2efd2"/></svg></span><div><h3>每日资料</h3><p class="detail">找每周主题、预览和打印资料。</p></div></a>
-<a class="card" href="gallery.html" style="--bg:#fce8de;--fg:#a94432"><span class="icon" aria-hidden="true"><svg viewBox="0 0 50 50" fill="none"><rect x="12" y="9" width="29" height="29" rx="5" transform="rotate(12 12 9)" fill="#fac39e" stroke="currentColor" stroke-width="2"/><rect x="7" y="12" width="31" height="30" rx="5" fill="#fff8ef" stroke="currentColor" stroke-width="2.4"/><path d="M9 35l9-11 5 6 4-4 9 10v4H9z" fill="#ed9370"/><circle cx="29" cy="21" r="4" fill="#eeb155"/></svg></span><div><h3>每日画廊</h3><p class="detail">翻看角色阶段图，需要时打印。</p></div></a>
-<a class="card" href="game.html" style="--bg:#ffe7f0;--fg:#913967"><span class="icon" aria-hidden="true"><svg viewBox="0 0 50 50" fill="none"><rect x="6" y="10" width="38" height="30" rx="6" fill="currentColor"/><path d="M16 17v16m9-16v16m9-16v16" stroke="#f6cce3" stroke-width="2" stroke-linecap="round"/><rect x="12" y="20" width="8" height="5" rx="2" fill="#ffd78e"/><rect x="21" y="27" width="8" height="5" rx="2" fill="#ffe3f0"/><rect x="30" y="18" width="8" height="5" rx="2" fill="#a6e5e6"/></svg></span><div><h3>音乐工坊</h3><p class="detail">挑声音、编节拍，做自己的音乐。</p></div></a>
-<a class="card" href="player.html" style="--bg:#fff0cc;--fg:#805324"><span class="icon" aria-hidden="true"><svg viewBox="0 0 50 50" fill="none"><circle cx="12" cy="22" r="7" fill="#f5ca79" stroke="currentColor" stroke-width="2"/><circle cx="38" cy="22" r="7" fill="#f5ca79" stroke="currentColor" stroke-width="2"/><path d="M10 33c5-3 9-2 13 1m4 0c4-3 8-4 13-1" stroke="currentColor" stroke-width="3" stroke-linecap="round"/><circle cx="25" cy="23" r="13" fill="#ffdd93" stroke="currentColor" stroke-width="2.5"/><circle cx="21" cy="22" r="1.5" fill="currentColor"/><circle cx="29" cy="22" r="1.5" fill="currentColor"/><path d="M21 27q4 4 8 0" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></span><div><h3>选伙伴</h3><p class="detail">找一个角色，看看它的阶段变化。</p></div></a>
-<a class="card" href="pvz.html" style="--bg:#dff4e5;--fg:#2d6d52"><span class="icon" aria-hidden="true"><svg viewBox="0 0 50 50" fill="none"><path d="M24 38V22" stroke="currentColor" stroke-width="3.5" stroke-linecap="round"/><path d="M24 32C24 18 10 13 5 16c0 11 9 17 19 16Z" fill="#a8d687" stroke="currentColor" stroke-width="2"/><path d="M25 31c-1-13 10-22 20-22 0 12-8 21-20 22Z" fill="#6fc594" stroke="currentColor" stroke-width="2"/><path d="M12 39h25l-3 6H15z" fill="#bd7257"/></svg></span><div><h3>植物图鉴</h3><p class="detail">看植物大战僵尸里各有哪种能力。</p></div></a>
+<link rel="stylesheet" href="kids-interactions.css?v=worlds1"><script defer src="kids-interactions.js?v=worlds1"></script></head>
+<body class="kids-home">
+<a class="home-skip" href="#main">跳到三个世界</a>
+<header class="home-shell home-top">
+<a class="home-brand" href="./" aria-current="page"><span class="home-brand-icon" aria-hidden="true">✦</span>小小探索站</a>
+<button type="button" data-kf-settings>指针和声音</button>
+</header>
+<main class="home-shell" id="main">
+<div class="home-title"><h1>今天去哪里玩？</h1><p>挑一个你喜欢的世界，点进去！</p></div>
+<div id="home-voice-status" class="home-voice-status" role="status" aria-live="polite"></div><div class="home-realms">
+<section id="learn" class="realm realm-study" aria-labelledby="study-title">
+<button type="button" class="realm-audio" data-kf-read="幼儿与小学。学数学、找故事，还可以去太空探索！" aria-label="朗读：幼儿与小学" aria-describedby="home-voice-status"><svg width="23" height="23" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9h4l4-4v14l-4-4H3zM15 8a5 5 0 0 1 0 8m3-10a8 8 0 0 1 0 12"/></svg></button>
+<a class="realm-hero" href="curriculum.html" data-kf-say="幼儿与小学。学数学、找故事，还可以去太空探索！">
+<div class="realm-art" aria-hidden="true">
+<svg viewBox="0 0 250 160" role="presentation" fill="none"><ellipse cx="125" cy="135" rx="88" ry="10" fill="#bd813d" opacity=".23"/><path d="M31 46Q80 27 125 56Q170 27 219 46L208 127Q159 114 125 143Q90 114 43 127Z" fill="#ef8263" stroke="#633f24" stroke-width="4" stroke-linejoin="round"/><path d="M35 35Q88 24 125 53Q162 24 215 35L204 114Q156 105 125 136Q95 105 46 114Z" fill="#fff9e8" stroke="#633f24" stroke-width="4" stroke-linejoin="round"/><path d="M125 54v78M55 67q29-4 50 10M58 86q29-4 46 9M149 77q26-15 45-10M150 95q25-15 42-10" stroke="#a97752" stroke-width="4" stroke-linecap="round"/><path d="M171 12l6 11 13 2-9 9 2 13-12-6-12 6 2-13-9-9 13-2Z" fill="#69c8ed" stroke="#633f24" stroke-width="3" stroke-linejoin="round"/><circle cx="56" cy="21" r="8" fill="#af8bed" stroke="#633f24" stroke-width="3"/><path d="M222 54l10-10m-5 32 11-1M21 70l-9-7" stroke="#633f24" stroke-width="3" stroke-linecap="round"/></svg>
 </div>
+<h2 id="study-title">幼儿与小学</h2><p>学本领，去探索</p></a>
+<ul class="realm-links">
+<li><a href="curriculum.html" data-kf-say="成长课程。"><span><span aria-hidden="true" class="realm-glyph">📖</span>成长课程</span></a></li>
+<li><a href="learning.html" data-kf-say="每日资料。"><span><span aria-hidden="true" class="realm-glyph">📄</span>每日资料</span></a></li>
+<li><a href="cosmos/" data-kf-say="宇宙缩放舱。从很小很小的粒子，一直看到宇宙！"><span><span aria-hidden="true" class="realm-glyph">🪐</span>宇宙缩放舱</span></a></li>
+</ul>
 </section>
+<section id="rhythm" class="realm realm-rhythm" aria-labelledby="rhythm-title">
+<button type="button" class="realm-audio" data-kf-read="节奏盒子。来玩音乐小游戏！" aria-label="朗读：节奏盒子" aria-describedby="home-voice-status"><svg width="23" height="23" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9h4l4-4v14l-4-4H3zM15 8a5 5 0 0 1 0 8m3-10a8 8 0 0 1 0 12"/></svg></button>
+<a class="realm-hero" href="rhythm.html" data-kf-say="节奏盒子。来玩音乐小游戏！">
+<div class="realm-art">
+<img class="rhythm-pic rhythm-oren" src="assets/original-oren-phase1.png" width="144" height="144" alt="Oren">
+<img class="rhythm-pic rhythm-funbot" src="assets/original-funbot-phase1.png" width="144" height="144" alt="Fun Bot">
+</div>
+<h2 id="rhythm-title">节奏盒子</h2><p>选伙伴，一起打拍子</p></a>
+<ul class="realm-links">
+<li><a href="rhythm.html" data-kf-say="节奏小游戏。"><span><span aria-hidden="true" class="realm-glyph">🎮</span>节奏小游戏</span></a></li>
+<li><a href="game.html" data-kf-say="音乐工坊。"><span><span aria-hidden="true" class="realm-glyph">♫</span>音乐工坊</span></a></li>
+<li><a href="player.html" data-kf-say="选伙伴。"><span><span aria-hidden="true" class="realm-glyph">★</span>选伙伴</span></a></li>
+<li><a href="gallery.html" data-kf-say="每日画廊。"><span><span aria-hidden="true" class="realm-glyph">▧</span>每日画廊</span></a></li>
+</ul>
+</section>
+<section id="garden" class="realm realm-garden" aria-labelledby="garden-title">
+<button type="button" class="realm-audio" data-kf-read="植物大战僵尸。认一认豌豆射手和它的小伙伴！" aria-label="朗读：植物大战僵尸" aria-describedby="home-voice-status"><svg width="23" height="23" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9h4l4-4v14l-4-4H3zM15 8a5 5 0 0 1 0 8m3-10a8 8 0 0 1 0 12"/></svg></button>
+<a class="realm-hero" href="pvz.html" data-kf-say="植物大战僵尸。认一认豌豆射手和它的小伙伴！">
+<div class="realm-art"><img src="pvz-assets/thumbs/peashooter.png" width="320" height="320" alt="豌豆射手"></div>
+<h2 id="garden-title">植物大战僵尸</h2><p>看看植物伙伴的本领</p></a>
+<ul class="realm-links"><li><a href="pvz.html" data-kf-say="植物图鉴。"><span><span aria-hidden="true" class="realm-glyph">🌱</span>植物图鉴</span></a></li></ul>
+</section>
+</div>
 </main>
-<footer class="wrap footer">小小探索站</footer>
 </body>
 </html>

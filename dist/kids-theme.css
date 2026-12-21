@@ -1,0 +1,136 @@
+/* Shared Worlds skin. Screen styles never change the learning or gallery printouts. */
+@media screen {
+  body[data-kids-world] {
+    --kids-paper:#f7f4fb;--kids-ink:#332b48;--kids-accent:#6543a2;
+    --kids-tint:#ede3fb;--kids-line:#dcd0ec;--kids-card:#fff;
+  }
+  body[data-kids-world="learn"] {
+    --kids-paper:#eef8ff;--kids-ink:#18344b;--kids-accent:#1f5b8b;
+    --kids-tint:#dcefff;--kids-line:#c7dfef;
+  }
+  body[data-kids-world="garden"] {
+    --kids-paper:#f0f8e8;--kids-ink:#263d26;--kids-accent:#336533;
+    --kids-tint:#e5f4d5;--kids-line:#d3e5c7;
+  }
+  body[data-kids-world="arcade"] {
+    --kids-paper:#221936;--kids-ink:#fff7ed;--kids-accent:#ffd89a;
+    --kids-tint:#38294d;--kids-line:#5c4677;--kids-card:#2b2140;
+  }
+  body[data-kids-world]:not([data-kids-world="arcade"]) {
+    background:var(--kids-paper);color:var(--kids-ink);
+  }
+  body[data-kids-world] > .site-header {
+    position:relative;display:flex;align-items:center;flex-wrap:wrap;gap:10px 22px;
+    max-width:1340px;width:calc(100% - 32px);padding:12px 15px;margin:14px auto 0;
+    border:1px solid var(--kids-line);border-radius:23px;background:var(--kids-card);
+    box-shadow:0 5px 0 color-mix(in srgb,var(--kids-line) 66%,transparent);
+    color:var(--kids-ink);
+  }
+  body[data-kids-world] .site-brand {
+    color:var(--kids-ink);background:none;font-weight:900;text-decoration:none;padding:4px 1px;
+    white-space:nowrap;font-size:17px;display:flex;align-items:center;gap:9px;min-height:44px
+  }
+  body[data-kids-world] .site-brand span {
+    display:grid;place-items:center;background:#ffdc8e;color:#422857;border-radius:12px;width:33px;height:33px;margin:0;
+  }
+  body[data-kids-world] .site-nav {display:flex;flex:1;min-width:0;gap:6px;flex-wrap:wrap;padding:0}
+  body[data-kids-world] .site-nav a {
+    display:inline-flex;align-items:center;justify-content:center;gap:5px;background:transparent;color:var(--kids-ink);
+    border:2px solid transparent;box-shadow:none;font:inherit;font-weight:760;min-height:42px;
+    line-height:1.15;padding:5px 9px;border-radius:13px;text-decoration:none;white-space:nowrap
+  }
+  body[data-kids-world] .site-nav img {width:25px;height:25px;object-fit:contain;}
+  body[data-kids-world] .site-nav a:is(:hover,[aria-current]) {
+    border-color:var(--kids-line);color:var(--kids-accent);background:var(--kids-tint)
+  }
+  body[data-kids-world] .kids-world-local {
+    max-width:1308px;width:calc(100% - 32px);margin:12px auto 0;
+    display:flex;flex-wrap:wrap;gap:8px;
+  }
+  body[data-kids-world] .kids-world-local a {
+    display:inline-flex;align-items:center;gap:7px;min-height:39px;font-size:14px;font-weight:750;
+    color:var(--kids-accent);background:var(--kids-card);border:1px solid var(--kids-line);
+    padding:4px 12px;border-radius:12px;text-decoration:none;
+  }
+  body[data-kids-world] .kids-world-local a[aria-current] {background:var(--kids-tint);border-color:var(--kids-accent);}
+  body[data-kids-world] :is(.site-nav,.kids-world-local) a:focus-visible {
+    outline:3px solid var(--kids-accent);outline-offset:2px;
+  }
+  body[data-kids-world] > main :is(.intro,.workshop-panel,.panel,.role-dialog,.subpanels) {
+    border-radius:22px;
+  }
+  body[data-kids-world="learn"] > main :is(.card,.subpanels,.menu,#content) {border-color:var(--kids-line)}
+  body[data-kids-world="learn"] > main h1 {color:var(--kids-ink)}
+  body[data-kids-world="garden"] .hero {
+    border-color:var(--kids-line);background:#e1f2c9;color:#263d26;
+  }
+  body[data-kids-world="garden"] .hero h1 {color:#284627}
+  body[data-kids-world="garden"] .hero h1 em {color:#386c36}
+  .kids-tile-character {
+    width:clamp(96px,54%,165px);height:125px;object-fit:contain;
+    filter:drop-shadow(0 9px 8px #130c2d55);transition:transform 180ms ease;
+  }
+  #kids-rhythm-landing .tile:hover .kids-tile-character,
+  #kids-rhythm-landing .tile:focus-visible .kids-tile-character {transform:translateY(-5px) rotate(-4deg)}
+  #kids-rhythm-landing .tile .art {background:radial-gradient(ellipse, color-mix(in srgb,var(--tone) 39%,#332443),#312545);}
+  #kids-rhythm-landing .tile:hover {border-color:var(--tone)}
+  #kids-rhythm-play .top {background:#2c2144;border:1px solid #59436e;border-radius:21px;padding:10px 13px}
+  #kids-rhythm-play .hero {background:linear-gradient(130deg,#30224d,#231936);border-color:#574366}
+  @media(max-width:640px) {
+    body[data-kids-world] > .site-header {width:calc(100% - 20px);gap:5px 10px;padding:8px 9px;border-radius:17px}
+    body[data-kids-world] .site-nav {flex-basis:100%;gap:3px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
+    body[data-kids-world] .site-nav a {padding:3px 1px;gap:3px;font-size:11px;flex-direction:column;min-height:52px;white-space:normal;text-align:center}
+    body[data-kids-world] .kids-world-local {width:calc(100% - 22px);gap:5px}
+    body[data-kids-world] .kids-world-local a {padding:3px 7px;min-height:36px;font-size:12px}
+  }
+  @media(prefers-reduced-motion:reduce) {.kids-tile-character {transition:none}}
+}
+@media print {
+  .kids-world-local,.kf-launcher,[data-kf-settings],[data-kf-read] {display:none!important}
+}
+@media screen {
+  body[data-kids-world="learn"] {--kids-paper:#fff8eb;--kids-ink:#422d23;--kids-accent:#825022;--kids-tint:#ffedc8;--kids-line:#e9d6b7}
+  body[data-kids-world="learn"] .eyebrow {color:#89581f;}
+  body[data-kids-world="learn"] .card :is(.category,.card-date) {color:#684821;}
+  body[data-kids-world="rhythm"] > main .intro {
+    padding:clamp(17px,3vw,32px);background:#eadbff;border:1px solid #d2b9ef;color:var(--kids-ink)
+  }
+  body[data-kids-world="rhythm"] > main :is(.card,.panel,.game-link) {border-color:var(--kids-line)}
+  body[data-kids-world="rhythm"] > main .stage {background:#f5eaff}
+  body[data-kids-world="rhythm"] > main .role.selected {outline:2px solid #6c43ae;outline-offset:-2px}
+  body[data-kids-world="garden"] .explorer .tools {background:#f9fdf4;border-radius:17px}
+  body[data-kids-world="garden"] .explorer .filters button[aria-pressed="true"] {
+    color:#fff;background:#315c32;border-color:#315c32;
+  }
+}
+@media screen {
+  body[data-kids-world="garden"] main > .hero {
+    border-radius:25px;padding-inline:clamp(12px,3vw,36px);
+  }
+}
+@media screen {
+  body[data-kids-world] > .site-header {
+    width:calc(100% - 32px)!important;max-width:1340px!important;
+    margin:14px auto 0!important;padding:10px 15px!important;justify-content:flex-start!important;
+  }
+  body[data-kids-world] .site-header .site-brand {color:var(--kids-ink)!important}
+  body[data-kids-world] .site-header .site-nav a {
+    color:var(--kids-ink)!important;background:transparent!important;padding:5px 9px!important;
+  }
+  body[data-kids-world] .site-header .site-nav a:is(:hover,[aria-current]) {
+    color:var(--kids-accent)!important;background:var(--kids-tint)!important;
+  }
+  body[data-kids-world] .site-header [data-kf-settings] {
+    border:1px solid var(--kids-line);background:var(--kids-tint);color:var(--kids-accent);
+    min-height:44px;padding:4px 11px;border-radius:24px;font:inherit;font-weight:800;cursor:pointer;
+  }
+  @media(max-width:640px) {
+    body[data-kids-world] > .site-header {
+      width:calc(100% - 20px)!important;margin:9px auto 0!important;padding:7px 9px!important;gap:5px 10px!important;
+      display:grid!important;grid-template-columns:1fr auto;
+    }
+    body[data-kids-world] .site-header [data-kf-settings] {grid-area:1/2}
+    body[data-kids-world] .site-header .site-nav {grid-column:1/-1;display:grid!important;gap:4px}
+    body[data-kids-world] .site-header .site-nav a {padding:3px 1px!important}
+  }
+}
