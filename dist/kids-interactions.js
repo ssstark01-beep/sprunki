@@ -10,7 +10,7 @@
 
   const names = {system:'系统',star:'星星',rocket:'火箭',paw:'猫爪',note:'音符'};
   const hasOwn = key => Object.prototype.hasOwnProperty.call(names,key);
-  const keys = {cursor:'kf.cursor.v1', speech:'kf.hoverVoice.v1'};
+  const keys = {cursor:'kf.cursor.v1', speech:'kf.hoverVoice.v1', voice:'kf.chineseVoice.v2'};
   const selectors = '[data-kf-say], nav a[href], a.game-card[href], a.kids-game-card[href]';
   const silentArea = '[data-kf-no-speech], [data-kf-no-tools], [data-cosmic-game], #cosmicGame, [inert], [aria-hidden=true], [hidden]';
   const readingControls = '[data-kf-read],[data-kf-settings],[data-kf-voice-toggle],#kfPreferences';
@@ -39,13 +39,16 @@
     <section class="kf-tools-block" aria-labelledby="kfSpeechTitle"><div class="kf-toggle-row"><div>
     <h3 id="kfSpeechTitle">中文朗读</h3><p class="kf-tools-muted">默认开启。鼠标停一会儿或用键盘选中会读出短提示；也可以在首页关闭。</p></div>
     <button type="button" class="kf-speech-toggle" aria-pressed="false">开启悬停朗读</button></div>
-    <p class="kf-tools-muted" style="margin-top:9px">手机可以点下面的朗读按钮，原来的入口仍然一次点开。</p>
+    <div class="kf-toggle-row kf-picker-row" style="margin-top:10px"><label for="kfVoiceSelect">中文声音</label><select id="kfVoiceSelect" style="font:inherit;max-width:min(100%,19em);min-height:44px;border:1px solid #ced7ef;border-radius:12px;padding:5px 8px;background:#fff;color:#25365b"></select><button type="button" class="kf-voice-sample">试听</button></div>
+    <p class="kf-tools-muted" style="margin-top:9px">手机可点卡片的小喇叭。可选声音由设备提供。</p>
     <div class="kf-speech-targets" aria-label="点一下读这个页面的入口"></div>
     <p class="kf-tools-muted" id="kfToolStatus" role="status" aria-live="polite"></p></section></div>`;
   const dialog=document.createElement('dialog'); dialog.className='kf-preferences';dialog.id='kfPreferences';
   dialog.setAttribute('aria-labelledby','kfToolTitle');dialog.innerHTML=html;document.body.append(dialog);
   const close=dialog.querySelector('.kf-tools-dismiss'), cursorHelp=dialog.querySelector('#kfCursorHelp');
   const choices=dialog.querySelector('.kf-cursor-options'), toggle=dialog.querySelector('.kf-speech-toggle');
+  const voiceSelect=dialog.querySelector('#kfVoiceSelect'), voiceSample=dialog.querySelector('.kf-voice-sample');
+  let voiceList=[], lastVoice='', preferredVoice=get(keys.voice)||'auto';
   const readList=dialog.querySelector('.kf-speech-targets'), status=dialog.querySelector('#kfToolStatus');
   const launchers=[...document.querySelectorAll('[data-kf-settings]')];
   const quickToggles=[...document.querySelectorAll('[data-kf-voice-toggle]')];
@@ -92,28 +95,47 @@
     const record=owned;owned=null;
     if(record) speech.cancel(); // only cancel when our own utterance was accepted
   }
-  function getChineseVoice(){
-    const voices=speech?.getVoices?.()??[];
-    const score=v=>{
-      const lang=String(v.lang||'').replace('_','-').toLowerCase();
-      if(!/^(?:zh|cmn|yue)(?:-|$)/.test(lang)) return -1;
-      // Local voices are preferred. Never use remote synthesis for browsing labels.
-      if(v.localService===false) return -1;
-      if(/^zh-(?:cn|hans)(?:-|$)|^cmn(?:-|$)/.test(lang)) return 4;
-      if(/^zh-(?:tw|hant)(?:-|$)/.test(lang)) return 3;
-      return /^yue|zh-hk/.test(lang)?1:2;
-    };
-    return voices.reduce((best,v)=>score(v)>=0&&(!best||score(v)>score(best))?v:best,null);
+  const langOf=v=>String(v.lang||'').replaceAll('_','-').toLowerCase();
+  const keyOf=v=>v.voiceURI||v.name+'|'+langOf(v);
+  const quality=v=>/premium|enhanced|natural|neural|高品質|高品质|增强|優質|优质/i.test((v.name||'')+' '+(v.voiceURI||'')) || (/^zh-(?:cn|hans)(?:-|$)/.test(langOf(v)) && /^声音\s*[24]$/.test(v.name||'')) ?100:0;
+  const region=v=>/^zh-(?:cn|hans)(?:-|$)|^cmn(?:-|$)/.test(langOf(v))?20:/^zh-(?:tw|hant)(?:-|$)/.test(langOf(v))?12:6;
+  function refreshVoices(){
+    const normalized=(speech?.getVoices?.()??[]).filter(v=>v.localService!==false&&/^(?:zh|cmn|yue)(?:-|$)/.test(langOf(v)));
+    const unique=[...new Map(normalized.map(v=>[keyOf(v),v])).values()];
+    const signature=unique.map(keyOf).join('\u0000');
+    if(signature===lastVoice&&voiceSelect.options.length)return;
+    lastVoice=signature;voiceList=unique.sort((a,b)=>(quality(b)+region(b))-(quality(a)+region(a)));
+    voiceSelect.replaceChildren(new Option(voiceList.length?'自动选择':'没有本机中文音色','auto'));
+    for(const v of voiceList)voiceSelect.add(new Option(v.name+' · '+v.lang,keyOf(v)));
+    voiceSelect.value=voiceList.some(v=>keyOf(v)===preferredVoice)?preferredVoice:'auto';
+    voiceSelect.disabled=voiceList.length===0;voiceSample.disabled=voiceList.length===0;
   }
+  function getChineseVoice(){
+    if(!voiceList.length)refreshVoices();
+    const selection=voiceList.find(v=>keyOf(v)===preferredVoice);
+    if(selection)return selection;
+    // Prefer a natural-quality Mandarin pack. Otherwise try a second Mandarin voice
+    // before the same first default this site used previously. Cantonese is selectable.
+    const mandarin=voiceList.filter(v=>!/^yue(?:-|$)|^zh-(?:hk|mo)(?:-|$)/.test(langOf(v)));
+    const high=mandarin.find(v=>quality(v)>0);
+    return high||mandarin[1]||mandarin[0]||voiceList[0]||null;
+  }
+  refreshVoices();
+  speech?.addEventListener?.('voiceschanged',refreshVoices);
+  voiceSelect.addEventListener('change',()=>{
+    preferredVoice=voiceSelect.value;set(keys.voice,preferredVoice);
+    say('今天去哪里玩？我们一起出发吧。',true);
+  });
+  voiceSample.addEventListener('click',()=>say('今天去哪里玩？我们一起出发吧。',true));
   function say(text,explicit=false){
     text=compact(text);
     if(!text||!speech||document.hidden||(!explicit&&(!speechOn||!armed)))return false;
-    if(!explicit&&text===lastText&&Date.now()-lastAt<1850)return false;
+    if(!explicit&&text===lastText&&Date.now()-lastAt<1100)return false;
     const voice=getChineseVoice();
     if(!voice){setStatus('没有可用的本机中文语音。');return false;}
     if(!owned&&(speech.speaking||speech.pending)){if(explicit)setStatus('另一段声音正在播放，可以等它播完。');return false;}
     stop(); const u=new SpeechSynthesisUtterance(text);
-    u.voice=voice;u.lang=voice.lang||'zh-CN';u.rate=.88;u.pitch=1;
+    u.voice=voice;u.lang=voice.lang||'zh-CN';u.rate=.99;u.pitch=1;
     owned=u;lastText=text;lastAt=Date.now();
     const clear=()=>{if(owned===u)owned=null;};
     u.onend=clear;
@@ -142,8 +164,9 @@
     pending=setTimeout(()=>{
       pending=null;
       if(!el.isConnected||(kind==='keyboard'?focusTarget:mouseTarget)!==el)return;
-      say(describe(el));
-    },kind==='keyboard'?215:360);
+      const words=describe(el);
+      say(words.split(/[。！？]/,1)[0]||words);
+    },kind==='keyboard'?80:120);
   }
   function populateReadList(){
     const seen=new Set();readList.replaceChildren();if(speechExcluded)return;
@@ -161,7 +184,7 @@
   }
   function arm(){if(speechOn&&!armed){armed=true;syncVoice();}}
   function openDialog(launch){
-    returnFocus=launch;stop();arm();populateReadList();syncVoice();
+    returnFocus=launch;stop();arm();refreshVoices();populateReadList();syncVoice();
     if(!dialog.open){if(typeof dialog.showModal==='function')dialog.showModal();else dialog.setAttribute('open','');}
     close.focus();
   }
@@ -235,5 +258,6 @@
   addEventListener('storage',event=>{
     if(event.key===keys.cursor)applyCursor(get(keys.cursor));
     if(event.key===keys.speech){speechOn=prefersVoice();armed=speechOn;stop();syncVoice();}
+    if(event.key===keys.voice){preferredVoice=get(keys.voice)||'auto';voiceSelect.value=voiceList.some(v=>keyOf(v)===preferredVoice)?preferredVoice:'auto';stop();}
   });
 })();
