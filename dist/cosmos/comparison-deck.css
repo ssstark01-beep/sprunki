@@ -1,0 +1,56 @@
+/* Comparison workspace; inspection retains the dedicated full-screen layout. */
+#flight:not(.inspecting){--room:min(100%,1120px);display:flex;flex-direction:column;align-items:center;height:auto;min-height:100dvh;gap:7px;padding:max(env(safe-area-inset-top),10px) 11px max(env(safe-area-inset-bottom),6px)}
+#flight:not(.inspecting).immersive{height:100dvh;overflow-y:auto}
+#flight:not(.inspecting)>.vignette{background:linear-gradient(180deg,#080d23a1 0,transparent 35%,transparent 65%,#0a1028 100%)}
+#flight:not(.inspecting)>header,#flight:not(.inspecting)>nav,#flight:not(.inspecting)>.left,#flight:not(.inspecting)>.cockpit{position:relative;inset:auto;transform:none;width:var(--room);max-width:var(--room)}
+#flight:not(.inspecting)>header{display:flex;align-items:center;gap:8px;pointer-events:auto}
+#flight:not(.inspecting)>header h1{font-size:clamp(1.12rem,3.7vw,1.96rem);white-space:nowrap}
+#flight:not(.inspecting)>header .tools{max-width:none}
+#flight:not(.inspecting)>header .tools button,#flight:not(.inspecting)>header .tools a{min-height:34px;padding:3px 7px}
+#flight:not(.inspecting)>nav{gap:5px;flex-wrap:wrap}
+#flight:not(.inspecting)>nav button{min-height:36px;padding:3px 9px}
+#comparisonBoard{position:relative;z-index:2;width:var(--room);margin:2px 0 0;isolation:isolate}
+.inspecting #comparisonBoard,.inspecting #comparisonTasks,#flight:not(.inspecting) #labels{display:none!important}
+.compare-heading{display:flex;align-items:baseline;flex-wrap:wrap;justify-content:space-between;gap:2px 9px;margin-bottom:6px}
+.compare-heading h2{font-size:clamp(1.1rem,2.9vw,1.56rem);color:#f4f7ff;display:flex;align-items:center;gap:7px}
+.compare-heading h2::before{content:"";width:11px;height:11px;border-radius:4px;background:#89e7ff;box-shadow:0 0 12px #83daf9b8}
+#comparisonSubtitle{color:#aee6f3;font-size:.83rem;line-height:1.22}
+#comparisonLegend{color:#c5d5eb;font-size:.72rem;margin:5px 0 0;line-height:1.2}
+#comparisonGrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:1fr;gap:7px}
+#comparisonGrid .compare-slot{display:grid;grid-template-rows:1fr auto auto auto;min-width:0;text-align:left;gap:2px;padding:5px 9px 9px;border:1px solid #729ad176;border-top:2px solid color-mix(in srgb,var(--slot-color),transparent 20%);background:linear-gradient(180deg,#1d2d5117 5%,#131c36a0 63%,#141f3a);border-radius:15px;color:#f5f8ff}
+#comparisonGrid .compare-slot:is(:hover,:focus-visible){border-color:var(--slot-color)}
+#comparisonGrid .compare-slot[aria-pressed="true"]{border-color:#83e0ff;box-shadow:0 0 0 1px #83e0ff inset;background:linear-gradient(180deg,#2d6c9715,#1b42648a 65%,#1c4063)}
+.compare-shape{height:clamp(84px,16vh,155px);min-width:0;display:block}
+.compare-names{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:1px 5px;line-height:1.15}
+.compare-names b{font-size:clamp(.85rem,2.45vw,1.15rem);overflow-wrap:anywhere}
+.compare-factor{white-space:nowrap;color:var(--slot-color);font-size:clamp(.74rem,2.1vw,.99rem)}
+.compare-dimension{color:#dbebfb;line-height:1.2;font-size:clamp(.69rem,1.9vw,.85rem);overflow-wrap:anywhere}
+.compare-ruler{display:block;position:relative;height:8px;margin-top:3px;border-radius:2px;background:repeating-linear-gradient(90deg,#7895ba54 0 1px,transparent 1px 25%),#080f26}
+.compare-fill{display:block;height:100%;border-radius:2px;background:var(--slot-color)}
+.compare-ruler[data-tiny="true"]::before{content:"";position:absolute;inset:0 auto 0 0;width:1px;background:var(--slot-color)}
+.compare-ruler[data-unknown="true"]{background:repeating-linear-gradient(135deg,#364965 0 2px,transparent 2px 6px)}
+#flight:not(.inspecting)>.left{background:#10213bcf;color:#f2f7ff;border:1px solid #577da770;padding:6px 8px;border-radius:12px;pointer-events:auto}
+#flight:not(.inspecting)>.left .chapter{display:none}
+#flight:not(.inspecting)>.left h2{font-size:1.02rem;margin:0 5px 0 0;display:inline}
+#flight:not(.inspecting)>.left strong{font-size:.77rem}
+#flight:not(.inspecting)>.left p{display:inline;font-size:.77rem;margin:0 3px 0 7px}
+#flight:not(.inspecting)>.left .observe{display:inline-flex;margin:2px 0 0}
+#flight:not(.inspecting)>.left .observe button{min-height:31px;padding:2px 6px}
+#flight:not(.inspecting)>.cockpit .ratio{display:none}
+#flight:not(.inspecting)>.cockpit .ctrl{padding:3px 5px}
+#flight:not(.inspecting)>.cockpit .ctrl button{min-height:39px}
+#flight:not(.inspecting)>.cockpit .foot{justify-content:center;flex-wrap:wrap;gap:0}
+#flight:not(.inspecting)>.cockpit .foot button,#flight:not(.inspecting)>.cockpit .foot #speechHint{flex:0 0 auto;min-height:29px}
+#flight:not(.inspecting) #questFlag{position:relative;inset:auto;max-width:var(--room);width:var(--room)}
+@media(max-width:650px){
+ #flight:not(.inspecting){padding-inline:8px;gap:5px}
+ #flight:not(.inspecting)>header .signal{display:none}
+ #flight:not(.inspecting)>header .tools button,#flight:not(.inspecting)>header .tools a{padding-inline:5px}
+ #flight:not(.inspecting)>nav button{font-size:.72rem;padding-inline:7px;min-height:33px}
+ .compare-shape{height:clamp(79px,13.2vh,120px)}
+ #comparisonGrid .compare-slot{padding-inline:7px}
+}
+@media(prefers-reduced-motion:reduce){#comparisonBoard *{transition:none!important}}
+/* The shared-scale marks are prominent enough to compare on a phone. */
+.compare-ruler{height:12px;background-color:#070d1e}
+.compare-ruler[data-tiny="true"]::before{width:1px}

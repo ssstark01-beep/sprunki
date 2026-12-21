@@ -5,15 +5,18 @@ import {installLab} from './labs.js';
 import {modelDetail,upgradeCelestial} from './detailed-models.js';
 import {createInspector} from './model-inspector.js';
 import {ProjectedRenderer} from './projected-orbit-renderer.js';
+import {installCompareDeck} from './comparison-deck.js?v=room1';
 const $=x=>document.getElementById(x), world=$('world'), ui=$('flight'), clamp=(n,a,b)=>Math.min(b,Math.max(a,n)), mix=(a,b,t)=>a+(b-a)*t, smooth=(a,b,t)=>{const v=clamp((t-a)/(b-a),0,1);return v*v*(3-2*v)};
 const tau=Math.PI*2, L=cards.length-1, reduce=matchMedia('(prefers-reduced-motion: reduce)'), pointer=new Map();
 const indexOfArt=art=>cards.findIndex(c=>c.art===art);
 for(const b of document.querySelectorAll('[data-art]')) b.dataset.go=indexOfArt(b.dataset.art);
 const zones=['微观世界','身边事物','太阳系','星系与宇宙'];
-const start=indexOfArt('earth'), bridgeStart=indexOfArt('track'), bridgeEnd=indexOfArt('moon');
+const requested=indexOfArt(new URLSearchParams(location.search).get('at'));
+const start=requested>=0?requested:indexOfArt('earth'), bridgeStart=indexOfArt('track'), bridgeEnd=indexOfArt('moon');
 let renderer, gpu=true;
 try{renderer=new T.WebGLRenderer({antialias:true,alpha:false,powerPreference:'high-performance'});}
 catch{renderer=new ProjectedRenderer();gpu=false;}
+const compare=installCompareDeck({cards,onSelect:i=>{manual();destination(i)}});
 renderer.domElement.setAttribute('aria-hidden','true');world.append(renderer.domElement);
 renderer.setPixelRatio(Math.min(devicePixelRatio||1,1.65));renderer.outputColorSpace=T.SRGBColorSpace;
 world.dataset.engine='three-r'+T.REVISION;world.dataset.renderer=gpu?'webgl':'projection';
@@ -246,7 +249,7 @@ updateSpeechUI();
 function scaleUI(){ui.dataset.scale=showTrue?'true':'readable';$('scale').textContent=showTrue?'易读比例':'真实比例';$('scale').setAttribute('aria-label',showTrue?'切换到易读比例':'切换到真实比例');$('sizeNote').textContent=showTrue?'真实比例 · 太小的物体用图标标出':'易读比例 · 图形已压缩，真实倍数看数字';}
 $('scale').onclick=()=>{showTrue=!showTrue;scaleUI();};scaleUI();
 inspectBtn.onclick=()=>setInspect(!inspectMode);
-function setInspect(on){manual();inspectMode=on;ui.classList.toggle('inspecting',on);modelInspector.visible(on);
+function setInspect(on){manual();inspectMode=on;ui.classList.toggle('inspecting',on);modelInspector.visible(on);compare.invalidate();
  inspectBtn.textContent=on?'返回同屏':'3D 观察';inspectBtn.setAttribute('aria-pressed',String(on));$('inspectGuide').hidden=!on;photoBtn.hidden=!photos[at];if(on){pitch=0;tilt=0;yaw=0;turn=0;peek=peekTo=1;}else gesture=null;
 }
 $('peekOut').onclick=()=>peekTo=clamp(peekTo/1.24,.6,2.5);
@@ -278,7 +281,7 @@ for(const ev of ['pointercancel','lostpointercapture'])pc.addEventListener(ev,()
 imgDlg.addEventListener('close',()=>{requestAt=performance.now();if(talking)spoken=at;});
 function gestureInspect(){let a=[...pointer.values()];if(a.length===1)gesture={kind:3,x:a[0].x,y:a[0].y,yaw,pitch};else if(a.length>=2)gesture={kind:4,d:Math.max(5,Math.hypot(a[0].x-a[1].x,a[0].y-a[1].y)),peek:peekTo};else gesture=null;}
 
-function layout(){W=world.clientWidth;H=world.clientHeight;view.aspect=Math.max(.1,W/H);view.updateProjectionMatrix();renderer.setSize(W,H,false)}
+function layout(){compare.invalidate();W=world.clientWidth;H=world.clientHeight;view.aspect=Math.max(.1,W/H);view.updateProjectionMatrix();renderer.setSize(W,H,false)}
 new ResizeObserver(layout).observe(world);layout();
 const largeAt=i=>cards[clamp(i+1,2,L)].pos;
 const maps=(n,f)=>{const i=Math.floor(n);return mix(f(i),f(Math.min(L,i+1)),n-i)};
@@ -399,10 +402,24 @@ function run(ms){
  if(intensity>.002){for(let j=0;j<streaks.length;j++){let [x,y,z]=streaks[j],a=((z+phase)%100+100)%100-92,l=(Math.sign(speed)||1)*(.2+intensity*3.4);fast.set([x,y,a,x,y,a-l],j*6)}warpGeo.attributes.position.needsUpdate=true}
  let log=maps(travel,k=>cards[k].pos), ref=maps(travel,largeAt);
  // One ruler in projected screen units. Move every object together as the log camera travels.
+ if(!inspectMode)compare.show(Math.round(wanted),showTrue);
+ const slots=inspectMode?null:compare.positions(world);
  let base=Math.min(W*.245,H*.43), left=clamp(i-1,0,L-2), right=left+2;
  let center=clamp(travel,1,L-1);
  
  for(const a of actors){
+  if(slots){
+   const slot=slots.get(a.i);a.b.hidden=true;a.g.visible=!!slot;a.hit=null;
+   if(!slot||!slot.px)continue;
+   const z=0;ray.set(slot.x*2/W-1,1-slot.y*2/H,.3).unproject(view).sub(view.position).normalize();
+   a.g.position.copy(view.position).addScaledVector(ray,(z-view.position.z)/ray.z);
+   const u=2*(view.position.z-z)*Math.tan(T.MathUtils.degToRad(view.fov/2))/H;
+   a.g.scale.setScalar(Math.max(.0000008,slot.px*u));
+   if(['galaxy','andromeda','group','lmc'].includes(a.c.art))a.g.rotation.set(.75,t*.10+a.i*.49,-.24);
+   else if(flatWaypoints.has(a.c.art))a.g.rotation.set(.43,.12*Math.sin(t*.25),.08);
+   else a.g.rotation.set(.10,t*.13+a.i*.23,.10);
+   continue;
+  }
   const delta=a.i-center, abs=Math.abs(delta), inSet=a.i>=left&&a.i<=right;
   a.b.hidden=inspectMode||!inSet;
   if(inSet)a.b.setAttribute('aria-current',String(a.i===i));
@@ -447,4 +464,4 @@ for(const [title,starts,ends] of [['微观和身边',0,bridgeStart],['跑道到�
 const sourceList=$('waypointSources');for(const c of cards){if(!c.source)continue;
  const a=document.createElement('a');a.href=c.source;a.target='_blank';a.rel='noopener';a.textContent=c.sourceLabel;sourceList.append(a);
 }
-renderer.setAnimationLoop(run);facts(start);
+compare.show(start,showTrue);renderer.setAnimationLoop(run);facts(start);
