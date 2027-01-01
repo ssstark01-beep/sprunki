@@ -1,0 +1,37 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="theme-color" content="#172648"><title>Sprunki 3D 音乐岛</title><link rel="stylesheet" href="style.css?v=12.1-kids"></head><body>
+<header class="top"><a class="brand" href="../" aria-label="返回小小探索站首页"><span class="badge">♪</span><div><b>SPRUNKΙ <span>3D</span></b><small>音乐岛 · ← 返回首页</small></div></a><nav aria-label="模式"><button class="tab selected" data-mode="stage" aria-pressed="true"><span>♫</span> 舞台</button><button class="tab" data-mode="gallery" aria-pressed="false"><span>◈</span> 图鉴</button><button class="tab" data-mode="inventory" aria-pressed="false"><span>▤</span> 资料</button></nav><button id="sound" class="square" aria-label="静音" title="静音">🔊</button></header>
+<main>
+<section id="experience" aria-label="3D 音乐游戏">
+<div id="scene" class="scene">
+<aside class="role-sidebar" aria-label="角色列表"><div class="sidebar-head"><strong>伙伴</strong><span id="stage-count">3/8</span></div><div class="sidebar-hint" id="sidebar-hint">点 ＋ 加入 · 点 − 移走</div><input type="search" id="roster-search" class="roster-search" placeholder="🔎 找伙伴" aria-label="搜索伙伴"><div id="role-list" class="role-list" aria-label="上下滑动选择角色"></div></aside><div id="render" class="render"></div>
+<div class="scene-top"><div><div class="kicker"><span class="live-dot"></span> <span id="scene-label">音乐舞台</span></div><h1 id="scene-title">一起演奏！</h1><div id="scene-hint">↑ 上滑下一组 · ↓ 下滑上一组</div></div></div>
+<div class="camera"><button id="left" aria-label="向左旋转">↶</button><button id="reset" aria-label="回到正面">◎</button><button id="right" aria-label="向右旋转">↷</button><button id="view2d" aria-pressed="false" aria-label="切换二维图片">2D</button></div>
+<button id="theme-switch" class="theme-switch" aria-label="更换舞台场景" aria-expanded="false"><span id="theme-icon">🎛️</span><span id="theme-name">演出厅</span><span class="theme-chevron">▾</span></button>
+<div id="theme-panel" class="theme-panel" hidden><div class="theme-head"><strong>换一个世界</strong><button id="theme-close" aria-label="关闭场景选择">×</button></div><div id="theme-options" class="theme-options"></div></div>
+<div id="fallback" class="fallback" hidden></div>
+<div id="stage-actions" class="stage-actions" aria-label="舞台角色"></div>
+<div id="role-menu" class="role-menu" role="dialog" aria-label="角色操作" hidden>
+ <div class="menu-heading"><img id="menu-avatar" alt=""><div><strong id="menu-name"></strong><small id="menu-status"></small></div><button id="menu-close" class="menu-close" aria-label="关闭角色菜单">×</button></div>
+ <button id="menu-play" class="menu-action menu-primary"><span id="menu-play-icon">▶</span><strong id="menu-play-label">播放</strong></button>
+
+ <div class="menu-section"><strong>切换阶段</strong><div id="menu-phases" class="menu-phases"></div></div>
+ <div id="phase-protection" class="phase-protection" hidden><small id="mask-hint">恐怖阶段默认马赛克遮挡</small><button id="mask-toggle" class="menu-action mask-action"><span>▦</span><strong id="mask-label">解除马赛克</strong></button></div>
+ <button id="menu-remove" class="menu-action menu-danger"><span aria-hidden="true">−</span><strong>移出舞台</strong></button>
+</div>
+<div id="ensemble-menu" class="ensemble-menu" role="dialog" aria-label="乐队操作" hidden><div class="menu-heading"><strong>整支乐队</strong><button id="ensemble-close" class="menu-close" aria-label="关闭乐队菜单">×</button></div><button id="all-play" class="menu-action menu-primary"><span>▶</span><strong>全员播放</strong></button><button id="all-pause" class="menu-action"><span>Ⅱ</span><strong>全员暂停</strong></button></div>
+<div id="combo-panel" class="combo-panel" role="dialog" aria-label="我的组合" hidden>
+ <div class="menu-heading"><div><strong>我的组合</strong><small>加人、移人、切换阶段或换位时自动保存</small></div><button id="combo-close" class="menu-close" aria-label="关闭组合列表">×</button></div>
+ <div class="combo-panel-actions"><button id="combo-save">♡ 保存当前</button><button id="combo-random">✦ 随机一组</button></div>
+ <small id="combo-storage" role="status">保存在本机浏览器</small><div id="combo-list" class="combo-list"></div>
+</div>
+<div id="empty-stage" class="empty-stage" hidden><b>舞台等你组队</b><span>从左边选一个伙伴加入</span></div>
+<div id="toast" role="status" aria-live="polite"></div>
+<div class="controls stage-hud">
+<div id="combo-nav" class="combo-nav"><button id="combo-prev" aria-label="上一组">↑</button><button id="combo-library" aria-expanded="false"><span id="combo-number">组合 1</span><small id="combo-saved">我的组合 · 0</small></button><button id="combo-next" aria-label="下一组">↓</button></div>
+<div class="transport"><div class="beat-wrap"><small id="beat-label">轻点舞台，开启合奏</small><div class="beats" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div><button id="all" class="minor" aria-label="乐队操作" aria-expanded="false">♫ 乐队</button></div>
+</div>
+</div>
+</section>
+<section id="inventory" class="inventory" hidden><div class="inv-header"><div><div class="kicker">音乐岛 · 阶段资料</div><h1>角色与阶段</h1><p>20 个经典伙伴，各有三个独立阶段。阶段 2、3 的恐怖造型默认遮挡，可在角色菜单中主动解除。</p></div><button id="download" class="minor">下载清单 CSV</button></div><div id="stats" class="stats"></div><label class="search">🔎 <input id="query" type="search" placeholder="搜索角色 / Search" aria-label="搜索角色"></label><div class="filters"><button data-filter="all" class="selected">全部</button><button data-filter="original">原版</button></div><div id="entries" class="entries"></div></section>
+<footer><span>高清立体造型 · 独立阶段与已有音轨</span><span>恐怖阶段默认遮挡</span></footer>
+</main><script type="module" src="app.js?v=12.1-kids"></script></body></html>

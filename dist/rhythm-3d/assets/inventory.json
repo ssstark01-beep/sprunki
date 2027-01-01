@@ -1,0 +1,720 @@
+[
+  {
+    "id": "black",
+    "name": "Black",
+    "phases": [
+      {
+        "id": "phase1",
+        "name": "阶段 1",
+        "asset": "original-black-phase1.png",
+        "audio": [],
+        "preview": true,
+        "protected": false
+      },
+      {
+        "id": "phase2",
+        "name": "阶段 2",
+        "asset": "original-black-phase2.png",
+        "audio": [
+          "original-black-phase2-1.wav"
+        ],
+        "preview": true,
+        "protected": true
+      },
+      {
+        "id": "definitive-phase3",
+        "name": "Definitive · 阶段 3",
+        "asset": "definitive-black-phase3.png",
+        "audio": [
+          "definitive-black-phase3-1.wav"
+        ],
+        "preview": true,
+        "protected": true
+      }
+    ]
+  },
+  {
+    "id": "oren",
+    "name": "Oren",
+    "phases": [
+      {
+        "id": "phase1",
+        "name": "阶段 1",
+        "asset": "original-oren-phase1.png",
+        "audio": [
+          "original-oren-phase1-1.wav"
+        ],
+        "preview": true,
+        "protected": false
+      },
+      {
+        "id": "phase2",
+        "name": "阶段 2",
+        "asset": "original-oren-phase2.png",
+        "audio": [
+          "original-oren-phase2-1.wav"
+        ],
+        "preview": true,
+        "protected": true
+      },
+      {
+        "id": "definitive-phase3",
+        "name": "Definitive · 阶段 3",
+        "asset": "definitive-oren-phase3.png",
+        "audio": [
+          "definitive-oren-phase3-1.wav"
+        ],
+        "preview": true,
+        "protected": true
+      }
+    ]
+  },
+  {
+    "id": "raddy",
+    "name": "Raddy",
+    "phases": [
+      {
+        "id": "phase1",
+        "name": "阶段 1",
+        "asset": "original-raddy-phase1.png",
+        "audio": [
+          "original-raddy-phase1-1.wav"
+        ],
+        "preview": true,
+        "protected": false
+      },
+      {
+        "id": "phase2",
+        "name": "阶段 2",
+        "asset": "original-raddy-phase2.png",
+        "audio": [
+          "original-raddy-phase2-1.wav"
+        ],
+        "preview": true,
+        "protected": true
+      },
+      {
+        "id": "definitive-phase3",
+        "name": "Definitive · 阶段 3",
+        "asset": "definitive-raddy-phase3.png",
+        "audio": [
+          "definitive-raddy-phase3-1.wav"
+        ],
+        "preview": true,
+        "protected": true
+      }
+    ]
+  },
+  {
+    "id": "clukr",
+    "name": "Clukr",
+    "phases": [
+      {
+        "id": "phase1",
+        "name": "阶段 1",
+        "asset": "original-clukr-phase1.png",
+        "audio": [
+          "original-clukr-phase1-1.wav"
+        ],
+        "preview": true,
+        "protected": false
+      },
+      {
+        "id": "phase2",
+        "name": "阶段 2",
+        "asset": "original-clukr-phase2.png",
+        "audio": [
+          "original-clukr-phase2-1.wav"
+        ],
+        "preview": true,
+        "protected": true
+      },
+      {
+        "id": "definitive-phase3",
+        "name": "Definitive · 阶段 3",
+        "asset": "definitive-clukr-phase3.png",
+        "audio": [
+          "definitive-clukr-phase3-1.wav"
+        ],
+        "preview": true,
+        "protected": true
+      }
+    ]
+  },
+  {
+    "id": "funbot",
+    "name": "Fun Bot",
+    "phases": [
+      {
+        "id": "phase1",
+        "name": "阶段 1",
+        "asset": "original-funbot-phase1.png",
+        "audio": [
+          "original-funbot-phase1-1.wav"
+        ],
+        "preview": true,
+        "protected": false
+      },
+      {
+        "id": "phase2",
+        "name": "阶段 2",
+        "asset": "original-funbot-phase2.png",
+        "audio": [
+          "original-funbot-phase2-1.wav"
+        ],
+        "preview": true,
+        "protected": true
+      },
+      {
+        "id": "definitive-phase3",
+        "name": "Definitive · 阶段 3",
+        "asset": "definitive-funbot-phase3.png",
+        "audio": [
+          "definitive-funbot-phase3-1.wav"
+        ],
+        "preview": true,
+        "protected": true
+      }
+    ]
+  },
+  {
+    "id": "vineria",
+    "name": "Vineria",
+    "phases": [
+      {
+        "id": "phase1",
+        "name": "阶段 1",
+        "asset": "original-vineria-phase1.png",
+        "audio": [
+          "original-vineria-phase1-1.wav"
+        ],
+        "preview": true,
+        "protected": false
+      },
+      {
+        "id": "phase2",
+        "name": "阶段 2",
+        "asset": "original-vineria-phase2.png",
+        "audio": [
+          "original-vineria-phase2-1.wav"
+        ],
+        "preview": true,
+        "protected": true
+      },
+      {
+        "id": "definitive-phase3",
+        "name": "Definitive · 阶段 3",
+        "asset": "definitive-vineria-phase3.png",
+        "audio": [
+          "definitive-vineria-phase3-1.wav"
+        ],
+        "preview": true,
+        "protected": true
+      }
+    ]
+  },
+  {
+    "id": "gray",
+    "name": "Gray",
+    "phases": [
+      {
+        "id": "phase1",
+        "name": "阶段 1",
+        "asset": "original-gray-phase1.png",
+        "audio": [
+          "original-gray-phase1-1.wav"
+        ],
+        "preview": true,
+        "protected": false
+      },
+      {
+        "id": "phase2",
+        "name": "阶段 2",
+        "asset": "original-gray-phase2.png",
+        "audio": [
+          "original-gray-phase2-1.wav"
+        ],
+        "preview": true,
+        "protected": true
+      },
+      {
+        "id": "definitive-phase3",
+        "name": "Definitive · 阶段 3",
+        "asset": "definitive-gray-phase3.png",
+        "audio": [
+          "definitive-gray-phase3-1.wav"
+        ],
+        "preview": true,
+        "protected": true
+      }
+    ]
+  },
+  {
+    "id": "brud",
+    "name": "Brud",
+    "phases": [
+      {
+        "id": "phase1",
+        "name": "阶段 1",
+        "asset": "original-brud-phase1.png",
+        "audio": [
+          "original-brud-phase1-1.wav"
+        ],
+        "preview": true,
+        "protected": false
+      },
+      {
+        "id": "phase2",
+        "name": "阶段 2",
+        "asset": "original-brud-phase2.png",
+        "audio": [
+          "original-brud-phase2-1.wav"
+        ],
+        "preview": true,
+        "protected": true
+      },
+      {
+        "id": "definitive-phase3",
+        "name": "Definitive · 阶段 3",
+        "asset": "definitive-brud-phase3.png",
+        "audio": [
+          "definitive-brud-phase3-1.wav"
+        ],
+        "preview": true,
+        "protected": true
+      }
+    ]
+  },
+  {
+    "id": "garnold",
+    "name": "Garnold",
+    "phases": [
+      {
+        "id": "phase1",
+        "name": "阶段 1",
+        "asset": "original-garnold-phase1.png",
+        "audio": [
+          "original-garnold-phase1-1.wav"
+        ],
+        "preview": true,
+        "protected": false
+      },
+      {
+        "id": "phase2",
+        "name": "阶段 2",
+        "asset": "original-garnold-phase2.png",
+        "audio": [
+          "original-garnold-phase2-1.wav"
+        ],
+        "preview": true,
+        "protected": true
+      },
+      {
+        "id": "definitive-phase3",
+        "name": "Definitive · 阶段 3",
+        "asset": "definitive-garnold-phase3.png",
+        "audio": [
+          "definitive-garnold-phase3-1.wav"
+        ],
+        "preview": true,
+        "protected": true
+      }
+    ]
+  },
+  {
+    "id": "owakcx",
+    "name": "OWAKCX",
+    "phases": [
+      {
+        "id": "phase1",
+        "name": "阶段 1",
+        "asset": "original-owakcx-phase1.png",
+        "audio": [
+          "original-owakcx-phase1-1.wav"
+        ],
+        "preview": true,
+        "protected": false
+      },
+      {
+        "id": "phase2",
+        "name": "阶段 2",
+        "asset": "original-owakcx-phase2.png",
+        "audio": [
+          "original-owakcx-phase2-1.wav"
+        ],
+        "preview": true,
+        "protected": true
+      },
+      {
+        "id": "definitive-phase3",
+        "name": "Definitive · 阶段 3",
+        "asset": "definitive-owakcx-phase3.png",
+        "audio": [
+          "definitive-owakcx-phase3-1.wav"
+        ],
+        "preview": true,
+        "protected": true
+      }
+    ]
+  },
+  {
+    "id": "sky",
+    "name": "Sky",
+    "phases": [
+      {
+        "id": "phase1",
+        "name": "阶段 1",
+        "asset": "original-sky-phase1.png",
+        "audio": [
+          "original-sky-phase1-1.wav"
+        ],
+        "preview": true,
+        "protected": false
+      },
+      {
+        "id": "phase2",
+        "name": "阶段 2",
+        "asset": "original-sky-phase2.png",
+        "audio": [
+          "original-sky-phase2-1.wav"
+        ],
+        "preview": true,
+        "protected": true
+      },
+      {
+        "id": "definitive-phase3",
+        "name": "Definitive · 阶段 3",
+        "asset": "definitive-sky-phase3.png",
+        "audio": [
+          "definitive-sky-phase3-1.wav"
+        ],
+        "preview": true,
+        "protected": true
+      }
+    ]
+  },
+  {
+    "id": "mr-sun",
+    "name": "Mr. Sun",
+    "phases": [
+      {
+        "id": "phase1",
+        "name": "阶段 1",
+        "asset": "original-mr-sun-phase1.png",
+        "audio": [
+          "original-mr-sun-phase1-1.wav"
+        ],
+        "preview": true,
+        "protected": false
+      },
+      {
+        "id": "phase2",
+        "name": "阶段 2",
+        "asset": "original-mr-sun-phase2.png",
+        "audio": [
+          "original-mr-sun-phase2-1.wav"
+        ],
+        "preview": true,
+        "protected": true
+      },
+      {
+        "id": "definitive-phase3",
+        "name": "Definitive · 阶段 3",
+        "asset": "definitive-mr-sun-phase3.png",
+        "audio": [
+          "definitive-mr-sun-phase3-1.wav"
+        ],
+        "preview": true,
+        "protected": true
+      }
+    ]
+  },
+  {
+    "id": "durple",
+    "name": "Durple",
+    "phases": [
+      {
+        "id": "phase1",
+        "name": "阶段 1",
+        "asset": "original-durple-phase1.png",
+        "audio": [
+          "original-durple-phase1-1.wav"
+        ],
+        "preview": true,
+        "protected": false
+      },
+      {
+        "id": "phase2",
+        "name": "阶段 2",
+        "asset": "original-durple-phase2.png",
+        "audio": [
+          "original-durple-phase2-1.wav"
+        ],
+        "preview": true,
+        "protected": true
+      },
+      {
+        "id": "definitive-phase3",
+        "name": "Definitive · 阶段 3",
+        "asset": "definitive-durple-phase3.png",
+        "audio": [
+          "definitive-durple-phase3-1.wav"
+        ],
+        "preview": true,
+        "protected": true
+      }
+    ]
+  },
+  {
+    "id": "mr-tree",
+    "name": "Mr. Tree",
+    "phases": [
+      {
+        "id": "phase1",
+        "name": "阶段 1",
+        "asset": "original-mr-tree-phase1.png",
+        "audio": [
+          "original-mr-tree-phase1-1.wav"
+        ],
+        "preview": true,
+        "protected": false
+      },
+      {
+        "id": "phase2",
+        "name": "阶段 2",
+        "asset": "original-mr-tree-phase2.png",
+        "audio": [
+          "original-mr-tree-phase2-1.wav"
+        ],
+        "preview": true,
+        "protected": true
+      },
+      {
+        "id": "definitive-phase3",
+        "name": "Definitive · 阶段 3",
+        "asset": "definitive-mr-tree-phase3.png",
+        "audio": [
+          "definitive-mr-tree-phase3-1.wav"
+        ],
+        "preview": true,
+        "protected": true
+      }
+    ]
+  },
+  {
+    "id": "simon",
+    "name": "Simon",
+    "phases": [
+      {
+        "id": "phase1",
+        "name": "阶段 1",
+        "asset": "original-simon-phase1.png",
+        "audio": [
+          "original-simon-phase1-1.wav"
+        ],
+        "preview": true,
+        "protected": false
+      },
+      {
+        "id": "phase2",
+        "name": "阶段 2",
+        "asset": "original-simon-phase2.png",
+        "audio": [
+          "original-simon-phase2-1.wav"
+        ],
+        "preview": true,
+        "protected": true
+      },
+      {
+        "id": "definitive-phase3",
+        "name": "Definitive · 阶段 3",
+        "asset": "definitive-simon-phase3.png",
+        "audio": [
+          "definitive-simon-phase3-1.wav"
+        ],
+        "preview": true,
+        "protected": true
+      }
+    ]
+  },
+  {
+    "id": "tunner",
+    "name": "Tunner",
+    "phases": [
+      {
+        "id": "phase1",
+        "name": "阶段 1",
+        "asset": "original-tunner-phase1.png",
+        "audio": [
+          "original-tunner-phase1-1.wav"
+        ],
+        "preview": true,
+        "protected": false
+      },
+      {
+        "id": "phase2",
+        "name": "阶段 2",
+        "asset": "original-tunner-phase2.png",
+        "audio": [
+          "original-tunner-phase2-1.wav"
+        ],
+        "preview": true,
+        "protected": true
+      },
+      {
+        "id": "definitive-phase3",
+        "name": "Definitive · 阶段 3",
+        "asset": "definitive-tunner-phase3.png",
+        "audio": [
+          "definitive-tunner-phase3-1.wav"
+        ],
+        "preview": true,
+        "protected": true
+      }
+    ]
+  },
+  {
+    "id": "mr-fun-computer",
+    "name": "Mr. Fun Computer",
+    "phases": [
+      {
+        "id": "phase1",
+        "name": "阶段 1",
+        "asset": "original-mr-fun-computer-phase1.png",
+        "audio": [
+          "original-mr-fun-computer-phase1-1.wav"
+        ],
+        "preview": true,
+        "protected": false
+      },
+      {
+        "id": "phase2",
+        "name": "阶段 2",
+        "asset": "original-mr-fun-computer-phase2.png",
+        "audio": [
+          "original-mr-fun-computer-phase2-1.wav"
+        ],
+        "preview": true,
+        "protected": true
+      },
+      {
+        "id": "definitive-phase3",
+        "name": "Definitive · 阶段 3",
+        "asset": "definitive-mr-fun-computer-phase3.png",
+        "audio": [
+          "definitive-mr-fun-computer-phase3-1.wav"
+        ],
+        "preview": true,
+        "protected": true
+      }
+    ]
+  },
+  {
+    "id": "wenda",
+    "name": "Wenda",
+    "phases": [
+      {
+        "id": "phase1",
+        "name": "阶段 1",
+        "asset": "original-wenda-phase1.png",
+        "audio": [
+          "original-wenda-phase1-1.wav"
+        ],
+        "preview": true,
+        "protected": false
+      },
+      {
+        "id": "phase2",
+        "name": "阶段 2",
+        "asset": "original-wenda-phase2.png",
+        "audio": [
+          "original-wenda-phase2-1.wav"
+        ],
+        "preview": true,
+        "protected": true
+      },
+      {
+        "id": "definitive-phase3",
+        "name": "Definitive · 阶段 3",
+        "asset": "definitive-wenda-phase3.png",
+        "audio": [
+          "definitive-wenda-phase3-1.wav"
+        ],
+        "preview": true,
+        "protected": true
+      }
+    ]
+  },
+  {
+    "id": "pinki",
+    "name": "Pinki",
+    "phases": [
+      {
+        "id": "phase1",
+        "name": "阶段 1",
+        "asset": "original-pinki-phase1.png",
+        "audio": [
+          "original-pinki-phase1-1.wav"
+        ],
+        "preview": true,
+        "protected": false
+      },
+      {
+        "id": "phase2",
+        "name": "阶段 2",
+        "asset": "original-pinki-phase2.png",
+        "audio": [
+          "original-pinki-phase2-1.wav"
+        ],
+        "preview": true,
+        "protected": true
+      },
+      {
+        "id": "definitive-phase3",
+        "name": "Definitive · 阶段 3",
+        "asset": "definitive-pinki-phase3.png",
+        "audio": [
+          "definitive-pinki-phase3-1.wav"
+        ],
+        "preview": true,
+        "protected": true
+      }
+    ]
+  },
+  {
+    "id": "jevin",
+    "name": "Jevin",
+    "phases": [
+      {
+        "id": "phase1",
+        "name": "阶段 1",
+        "asset": "original-jevin-phase1.png",
+        "audio": [
+          "original-jevin-phase1-1.wav"
+        ],
+        "preview": true,
+        "protected": false
+      },
+      {
+        "id": "phase2",
+        "name": "阶段 2",
+        "asset": "original-jevin-phase2.png",
+        "audio": [
+          "original-jevin-phase2-1.wav"
+        ],
+        "preview": true,
+        "protected": true
+      },
+      {
+        "id": "definitive-phase3",
+        "name": "Definitive · 阶段 3",
+        "asset": "definitive-jevin-phase3.png",
+        "audio": [
+          "definitive-jevin-phase3-1.wav"
+        ],
+        "preview": true,
+        "protected": true
+      }
+    ]
+  }
+]
